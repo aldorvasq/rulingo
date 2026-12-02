@@ -244,7 +244,7 @@ async function buildPiece(li: Listening): Promise<boolean> {
     const part = segs.length === 1 ? pieceFile(li) : join(CACHE, 'segments', `${key}.mp3`)
     if (segs.length > 1 && existsSync(part)) { parts.push(part); continue }
     const turns = seg.map((i) => ({ text: li.lines[i].ru, style: styleOf(li, speakerOf(li, i), li.lines[i].tone), speaker: who.length === 2 ? speakerOf(li, i) : undefined }))
-    const speech = who.length === 2 ? { mode: 'conversational', speakers: who.map((s) => ({ speaker: s, voice: v.get(s) })) } : [{ voice: v.get(who[0]) }]
+    const speech = who.length === 2 ? who.map((s) => ({ speaker: s, voice: v.get(s) })) : [{ voice: v.get(who[0]) }]
     if (!(await tts(turns, speech, part))) return false
     parts.push(part)
   }
@@ -373,6 +373,6 @@ const gemClips = all.filter(clipDone).map(audioKey)
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ v: 3, sets: { [CLIP_DIR]: gemClips, c: wavenet.clips }, listening: listeningIndex }))
 
 const gemListening = listening.filter(pieceDone).length
-if (lastError && !stopped) console.log(`\nÚltimo error (reintentado): ${lastError}`)
+if (lastError) console.log(`\nÚltimo error (reintentado): ${lastError}`)
 console.log(`\nHoy: ${requests} solicitudes${stopped ? ` (paró: ${stopped})` : ''} · ${(audioSeconds / 60).toFixed(1)} min de audio ≈ $${((audioSeconds / 10) * 0.00225).toFixed(2)}`)
 console.log(`Total con Gemini 3.8: ${gemListening}/${listening.length} audios de escucha · ${gemClips.length}/${all.length} clips`)
