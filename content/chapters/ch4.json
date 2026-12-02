@@ -8477,7 +8477,7 @@
         {
           "id": "4.3-g-nosit-nadevat",
           "title": "носи́ть y надева́ть: usar ropa y ponérsela (y продава́ть)",
-          "explanationEs": "**носи́ть** + acusativo = **usar, llevar puesto** (normalmente, como costumbre): На рабо́те я **ношу́** костю́м. Ба́бушка всегда́ **но́сит** очки́. Con носи́ть solemos decir **dónde** (¿Где? — prepositivo): до́ма, на рабо́те, на пля́же, в шко́ле.\n\n**надева́ть** + acusativo = **ponerse** (la acción de ponerse algo): Ве́чером я **надева́ю** пижа́му. Muchas veces va con **¿Куда́?** (¿a dónde?) — **в / на + acusativo**: Что ты надева́ешь **в теа́тр**? **На вечери́нку** я надева́ю пла́тье. **На пляж** я надева́ю шо́рты.\n\n**Conjugación:**\n- **носи́ть** es de la **-и**; la **с → ш** solo en «я», como ходи́ть → хожу́: **ношу́**, но́сишь, но́сит… ¡Y el acento salta! **ношу́** (en la terminación), pero **но́сишь, но́сит, но́сят** (en la raíz).\n- **надева́ть** es de la **-е**, regular como чита́ть: надева́ю, надева́ешь, надева́ет…\n- **продава́ть** (vender): en presente **se pierde -ва-**: продаю́, продаёшь, продаёт… (¡no «продава́ет»!). En pasado vuelve: продава́л.\n\n**Pasado** (como en 4.2): носи́л, носи́ла, носи́ли · надева́л, надева́ла, надева́ли · продава́л, продава́ла, продава́ли.",
+          "explanationEs": "**носи́ть** + acusativo = **usar, llevar puesto** (normalmente, como costumbre): На рабо́те я **ношу́** костю́м. Ба́бушка всегда́ **но́сит** очки́. Con носи́ть solemos decir **dónde** (¿Где? — prepositivo): до́ма, на рабо́те, на пля́же, в шко́ле.\n\n**надева́ть** + acusativo = **ponerse** (la acción de ponerse algo): Ве́чером я **надева́ю** пижа́му. Muchas veces va con **¿Куда́?** (¿a dónde?) — **в / на + acusativo**: Что ты надева́ешь **в теа́тр**? **На вечери́нку** я надева́ю пла́тье. **На пляж** я надева́ю шо́рты.\n\n**Conjugación:**\n- **носи́ть** es de la **-и**; la **с → ш** solo en «я», como ходи́ть → хожу́: **ношу́**, но́сишь, но́сит… ¡Y el acento salta! **ношу́** (en la terminación), pero **но́сишь, но́сит, но́сят** (en la raíz).\n- **надева́ть** es de la **-е**, regular como чита́ть: надева́ю, надева́ешь, надева́ет…\n- **продава́ть** (vender): en presente **se pierde -ва-**: продаю́, продаёшь, продаёт… (¡no «продава́ет»!). En pasado vuelve: продава́л.\n\n**Pasado** (como en 4.2): носи́л, носи́ла, носи́ли · надева́л, надева́ла, надева́ли · продава́л, продава́ла, продава́ли.\n\n**Resumen del libro (p. 89):**\n- **носи́ть** (что? + acusativo) — **¿Где?** + preposicional: На рабо́те я ношу́ костю́м. — **¿Когда́?**: О́сенью она́ но́сит пальто́ и сапоги́.\n- **надева́ть** (что? + acusativo) — **¿Куда́?** + acusativo: На рабо́ту я надева́ю пиджа́к.",
           "tables": [
             {
               "caption": "Presente",
@@ -8574,6 +8574,31 @@
                   "В теа́тр я надева́ю пла́тье."
                 ]
               ]
+            },
+            {
+              "caption": "¿Dónde, a dónde, cuándo?",
+              "headers": [
+                "",
+                "pregunta",
+                "ejemplo"
+              ],
+              "rows": [
+                [
+                  "носи́ть",
+                  "где? (в/на + preposicional)",
+                  "На пля́же она́ но́сит бики́ни."
+                ],
+                [
+                  "носи́ть",
+                  "когда́?",
+                  "О́сенью она́ но́сит пальто́ и сапоги́."
+                ],
+                [
+                  "надева́ть",
+                  "куда́? (в/на + acusativo)",
+                  "На пляж она́ надева́ет бики́ни."
+                ]
+              ]
             }
           ],
           "examples": [
@@ -8604,6 +8629,10 @@
             {
               "ru": "В шко́ле я носи́ла фо́рму.",
               "es": "En la escuela yo usaba uniforme."
+            },
+            {
+              "ru": "О́сенью она́ но́сит пальто́ и сапоги́.",
+              "es": "En otoño ella usa abrigo y botas."
             }
           ],
           "drill": {
@@ -10734,6 +10763,20 @@
             "es": "Es calzado para entrenar."
           },
           "fromSlovar": false,
+          "sneak": false
+        },
+        {
+          "id": "4.3-v-palto",
+          "ru": "пальто́",
+          "es": "abrigo",
+          "pos": "noun",
+          "gender": "n",
+          "topic": "ropa",
+          "example": {
+            "ru": "О́сенью она́ но́сит пальто́.",
+            "es": "En otoño ella usa abrigo."
+          },
+          "fromSlovar": true,
           "sneak": false
         }
       ],
@@ -13244,6 +13287,330 @@
             "4.3-v-prodavat"
           ],
           "origin": "original"
+        },
+        {
+          "id": "4.3-x-99",
+          "type": "sort",
+          "instructionEs": "Clasifica: ¿ropa, calzado o accesorio?",
+          "categories": [
+            "оде́жда",
+            "о́бувь",
+            "аксессуа́ры"
+          ],
+          "items": [
+            {
+              "text": "сви́тер",
+              "category": "оде́жда"
+            },
+            {
+              "text": "пла́тье",
+              "category": "оде́жда"
+            },
+            {
+              "text": "брю́ки",
+              "category": "оде́жда"
+            },
+            {
+              "text": "кроссо́вки",
+              "category": "о́бувь"
+            },
+            {
+              "text": "сапоги́",
+              "category": "о́бувь"
+            },
+            {
+              "text": "та́почки",
+              "category": "о́бувь"
+            },
+            {
+              "text": "шарф",
+              "category": "аксессуа́ры"
+            },
+            {
+              "text": "реме́нь",
+              "category": "аксессуа́ры"
+            },
+            {
+              "text": "ке́пка",
+              "category": "аксессуа́ры"
+            }
+          ],
+          "explanationEs": "оде́жда = ropa · о́бувь = calzado · аксессуа́ры = accesorios.",
+          "es": "сви́тер, пла́тье, брю́ки = ropa · кроссо́вки, сапоги́, та́почки = calzado · шарф, реме́нь, ке́пка = accesorios",
+          "tags": [],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-100",
+          "type": "sort",
+          "instructionEs": "Clasifica: ¿ropa, calzado o accesorio?",
+          "categories": [
+            "оде́жда",
+            "о́бувь",
+            "аксессуа́ры"
+          ],
+          "items": [
+            {
+              "text": "пижа́ма",
+              "category": "оде́жда"
+            },
+            {
+              "text": "хала́т",
+              "category": "оде́жда"
+            },
+            {
+              "text": "пальто́",
+              "category": "оде́жда"
+            },
+            {
+              "text": "ту́фли",
+              "category": "о́бувь"
+            },
+            {
+              "text": "боти́нки",
+              "category": "о́бувь"
+            },
+            {
+              "text": "санда́лии",
+              "category": "о́бувь"
+            },
+            {
+              "text": "га́лстук",
+              "category": "аксессуа́ры"
+            },
+            {
+              "text": "перча́тки",
+              "category": "аксессуа́ры"
+            },
+            {
+              "text": "со́лнечные очки́",
+              "category": "аксессуа́ры"
+            }
+          ],
+          "explanationEs": "оде́жда = ropa · о́бувь = calzado · аксессуа́ры = accesorios.",
+          "es": "пижа́ма, хала́т, пальто́ = ropa · ту́фли, боти́нки, санда́лии = calzado · га́лстук, перча́тки, со́лнечные очки́ = accesorios",
+          "tags": [],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-101",
+          "type": "fill_choice",
+          "instructionEs": "¿Qué hay en la imagen?",
+          "sentence": "Что Кла́ус надева́ет на пляж? ___",
+          "choices": [
+            "Шо́рты, футбо́лку и ке́пку",
+            "Костю́м, руба́шку и га́лстук",
+            "Шу́бу, ша́пку и сапоги́"
+          ],
+          "answer": 0,
+          "explanationEs": "Para la playa: шо́рты, футбо́лка, ке́пка, санда́лии (acusativo: футбо́лку, ке́пку).",
+          "es": "¿Qué se pone Klaus para ir a la playa? Shorts, playera y gorra.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)",
+          "image": "img/scenes/4-3-klaus-na-plyazhe.jpg"
+        },
+        {
+          "id": "4.3-x-102",
+          "type": "fill_choice",
+          "instructionEs": "¿Qué hay en la imagen?",
+          "sentence": "Что Кла́ус но́сит на рабо́те? ___",
+          "choices": [
+            "Костю́м, руба́шку и га́лстук",
+            "Шо́рты, футбо́лку и ке́пку",
+            "Пижа́му и та́почки"
+          ],
+          "answer": 0,
+          "explanationEs": "En la oficina hay дресс-ко́д: костю́м, руба́шка, га́лстук, ту́фли (acusativo: руба́шку).",
+          "es": "¿Qué usa Klaus en el trabajo? Traje, camisa y corbata.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)",
+          "image": "img/scenes/4-3-klaus-v-ofise.jpg"
+        },
+        {
+          "id": "4.3-x-103",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "На пля́же она́ ___ бики́ни.",
+          "answers": [
+            "но́сит"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "¿Где? на пля́же (preposicional) → носи́ть: она́ но́сит.",
+          "es": "En la playa ella usa bikini.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-104",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "На пляж она́ ___ бики́ни.",
+          "answers": [
+            "надева́ет"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "¿Куда́? на пляж (acusativo) → надева́ть: она́ надева́ет.",
+          "es": "Para ir a la playa ella se pone bikini.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-105",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "В консервато́рии Ива́н ___ костю́м.",
+          "answers": [
+            "но́сит"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "¿Где? в консервато́рии (preposicional) → носи́ть.",
+          "es": "En el conservatorio Iván usa traje.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-106",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "В консервато́рию Ива́н ___ костю́м.",
+          "answers": [
+            "надева́ет"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "¿Куда́? в консервато́рию (acusativo) → надева́ть.",
+          "es": "Para ir al conservatorio Iván se pone traje.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-107",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "О́сенью Ни́на ___ пальто́ и сапоги́.",
+          "answers": [
+            "но́сит"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "¿Когда́? о́сенью → носи́ть (costumbre).",
+          "es": "En otoño Nina usa abrigo y botas.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-108",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "На у́лице жа́рко, заче́м ты ___ ку́ртку?",
+          "answers": [
+            "надева́ешь"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "La acción de ponerse algo ahora → надева́ть: ты надева́ешь.",
+          "es": "Hace calor afuera, ¿para qué te pones la chamarra?",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-109",
+          "type": "fill_choice",
+          "instructionEs": "Elige la forma correcta",
+          "sentence": "В теа́тр да́мы ___ вече́рнее пла́тье и ту́фли.",
+          "choices": [
+            "надева́ют",
+            "надева́ет",
+            "надева́ть"
+          ],
+          "answer": 0,
+          "explanationEs": "¿Куда́? в теа́тр → надева́ть; да́мы = они́ → надева́ют.",
+          "es": "Para ir al teatro las damas se ponen vestido de noche y zapatillas.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-110",
+          "type": "fill_choice",
+          "instructionEs": "Elige la forma correcta",
+          "sentence": "В бассе́йне ма́льчики ___ пла́вки, а де́вочки — купа́льники.",
+          "choices": [
+            "но́сят",
+            "но́сит",
+            "ношу́"
+          ],
+          "answer": 0,
+          "explanationEs": "¿Где? в бассе́йне → носи́ть; ма́льчики = они́ → но́сят.",
+          "es": "En la alberca los niños usan traje de baño y las niñas, traje de baño completo.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-111",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "До́ма я люблю́ ___ хала́т и та́почки.",
+          "answers": [
+            "носи́ть"
+          ],
+          "hint": "носи́ть / надева́ть (infinitivo)",
+          "explanationEs": "¿Где? до́ма → носи́ть; después de люблю́ va el infinitivo.",
+          "es": "En casa me gusta usar bata y pantuflas.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-112",
+          "type": "fill_choice",
+          "instructionEs": "Elige la forma correcta",
+          "sentence": "В университе́т я ___ джи́нсы и сви́тер.",
+          "choices": [
+            "надева́ю",
+            "надева́ет",
+            "надева́ют"
+          ],
+          "answer": 0,
+          "explanationEs": "¿Куда́? в университе́т → надева́ть; я → надева́ю.",
+          "es": "Para ir a la universidad me pongo jeans y suéter.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
+        },
+        {
+          "id": "4.3-x-113",
+          "type": "fill_typed",
+          "instructionEs": "Escribe носи́ть o надева́ть en la forma correcta",
+          "sentence": "На встре́чу с дру́гом она́ ___ пла́тье и ту́фли.",
+          "answers": [
+            "надева́ет"
+          ],
+          "hint": "носи́ть / надева́ть",
+          "explanationEs": "¿Куда́? на встре́чу (acusativo) → надева́ть: она́ надева́ет.",
+          "es": "Para ver a su amigo ella se pone vestido y zapatillas.",
+          "tags": [
+            "4.3-g-nosit-nadevat"
+          ],
+          "origin": "textbook p.88–89 (adapted)"
         }
       ]
     },
