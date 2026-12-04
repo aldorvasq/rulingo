@@ -1,0 +1,62 @@
+{
+  "id": "clase-11",
+  "number": 11,
+  "date": "2026-10-06",
+  "lessons": [
+    "3.4"
+  ],
+  "titleEs": "3.4: partes de la oración, terminaciones de adjetivos y **antónimos**",
+  "brief": {
+    "lessonEs": "3.4 «Но́вые сосе́ди» (continuación)",
+    "materialEs": "Cuaderno, p. 59 (ej. 1А y 1Б); Libro, pp. 67–69 (ej. 2А, 2В y 3)",
+    "continuesEs": "segunda clase de la lección 3.4. Se revisa la tarea de la clase 10 y se sigue practicando lo que se vio en esa clase: la concordancia del adjetivo con el sustantivo y la diferencia entre adjetivo y adverbio.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Saludos y conversación breve en ruso (Кто она́? Отку́да она́?)."
+      },
+      {
+        "time": "6:00",
+        "textEs": "Revisión de la tarea: Cuaderno p. 59, ej. 1А (preguntas con Како́й? Кака́я? Како́е? Каки́е?). Cómo saber el género de una palabra extranjera (интервью́)."
+      },
+      {
+        "time": "17:00",
+        "textEs": "Pizarrón: las partes de la oración en orden de importancia y la pregunta de cada una."
+      },
+      {
+        "time": "25:30",
+        "textEs": "Cuaderno p. 59, ej. 1Б: terminaciones de adjetivos, dos renglones por alumno por escrito y revisión en voz alta. Paréntesis: palabras de origen francés (портмоне́, капюшо́н, жюри́, шезло́нг) y «Дай мне, пожа́луйста»."
+      },
+      {
+        "time": "51:00",
+        "textEs": "Libro p. 67, ej. 2А: antónimos. Sinónimo, antónimo y homónimo; forma de diccionario del adjetivo. En clase se añaden просто́й / сло́жный y la diferencia entre тяжёлый y тру́дный."
+      },
+      {
+        "time": "1:06:00",
+        "textEs": "Libro p. 68, ej. 2В: preguntar y contestar «Како́й э́то…?» con los dibujos."
+      },
+      {
+        "time": "1:15:50",
+        "textEs": "Libro p. 69, ej. 3: adjetivo o adverbio; un renglón por alumno y revisión."
+      },
+      {
+        "time": "1:29:40",
+        "textEs": "Repaso para el jueves."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Partes de la oración y su pregunta**: verbo (Что де́лать?), sustantivo (Кто? Что?), adjetivo (Како́й?), adverbio (Как?). Primero se fija el género del sustantivo y después la terminación del adjetivo",
+        "sourceEs": "pizarrón, min 17–25"
+      },
+      {
+        "textEs": "**Forma de diccionario**: el adjetivo se cita en masculino singular (удо́бный) y de ahí salen las demás formas; algunos antónimos se forman con **не-** (удо́бный / неудо́бный)",
+        "sourceEs": "explicación oral, min 54–56; lista de antónimos, p. 67"
+      }
+    ],
+    "correctionsEs": "las tres terminaciones del masculino (ста́рый, ма́ленький, дорого́й), adjetivos suaves (си́ний, си́нее), y el género de ме́бель (f) y de пиани́но, кафе́, интервью́ y кре́сло (n).",
+    "homeworkEs": "No hay tarea escrita para el jueves 8 de octubre: memorizar los antónimos nuevos de la p. 67.",
+    "pendingEs": "Libro p. 66, ej. 1Б; p. 68, ej. 2Б; p. 69, ej. 4 «Идеа́льные сосе́ди vs. ужа́сные сосе́ди».",
+    "notesEs": "Una sola grabación, la de la pantalla de la computadora (90 min, 19:07–20:37)."
+  }
+}
