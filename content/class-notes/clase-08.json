@@ -1,0 +1,31 @@
+{
+  "id": "clase-08",
+  "number": 8,
+  "date": "2026-09-24",
+  "lessons": [],
+  "inferred": true,
+  "titleEs": "Repaso con «Жили-были»: chistes y terminaciones de los adjetivos",
+  "brief": {
+    "lessonEs": "«Жили-были» A1, урок 7 → урок 8",
+    "materialEs": "«Жили-были» A1, chistes (шу́тки) y comienzo del урок 8",
+    "continuesEs": "la clase 07 (no grabada). Sigue el mes de repaso con «Жили-были».",
+    "activities": [
+      {
+        "textEs": "Lectura de chistes (шу́тки) del libro: en la clase 09 la maestra dice «ya leímos unos chistes, creo que la clase pasada»."
+      },
+      {
+        "textEs": "Terminaciones de los adjetivos con како́й? / кака́я? / како́е? / каки́е?: en la clase 09 (min 57) la maestra las repasa como «lo que vimos la clase pasada»."
+      },
+      {
+        "textEs": "Probablemente, comienzo del урок 8 (lista de palabras)."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Terminaciones de los adjetivos** según el género y el número (како́й / кака́я / како́е / каки́е)",
+        "sourceEs": "según la clase 09, min 57"
+      }
+    ],
+    "notesEs": "Resumen inferido de lo que la maestra dice en la clase 09. En la clase 10 la maestra explica que estos adjetivos se vieron con «Жили-были» para preparar la lección 3.4 de «Точка Ру»."
+  }
+}
