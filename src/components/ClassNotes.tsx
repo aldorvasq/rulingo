@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { ClassNote, ClassNoteSection } from '../content/types'
 import { noteDate } from '../content/classNotes'
 import { privateContent } from 'virtual:private'
-import { Icon, Markdown, Mixed } from './ui'
+import { Icon, InlineMd, Markdown } from './ui'
 import { Speak } from './Speak'
 
 const hasCyrillic = (s: string) => /[а-яё]/i.test(s)
@@ -10,16 +10,16 @@ const hasCyrillic = (s: string) => /[а-яё]/i.test(s)
 function Table({ t }: { t: NonNullable<ClassNoteSection['table']> }) {
   return (
     <div className="overflow-x-auto">
-      {t.caption && <div className="mb-1 text-sm font-bold text-muted"><Mixed text={t.caption} /></div>}
+      {t.caption && <div className="mb-1 text-sm font-bold text-muted"><InlineMd text={t.caption} /></div>}
       <table className="w-full border-collapse text-[15px]">
         {t.headers && (
-          <thead><tr>{t.headers.map((h, j) => <th key={j} className="border border-line bg-soft px-2 py-1.5 text-left font-bold"><Mixed text={h} /></th>)}</tr></thead>
+          <thead><tr>{t.headers.map((h, j) => <th key={j} className="border border-line bg-soft px-2 py-1.5 text-left font-bold"><InlineMd text={h} /></th>)}</tr></thead>
         )}
         <tbody>
           {t.rows.map((r, j) => (
             <tr key={j}>
               {r.map((cell, k) => (
-                <td key={k} className={`border border-line px-2 py-1.5 ${hasCyrillic(cell) ? 'ru text-[17px]' : 'text-muted'}`}><Mixed text={cell} /></td>
+                <td key={k} className={`border border-line px-2 py-1.5 ${hasCyrillic(cell) ? 'ru text-[17px]' : 'text-muted'}`}><InlineMd text={cell} /></td>
               ))}
             </tr>
           ))}
@@ -29,16 +29,15 @@ function Table({ t }: { t: NonNullable<ClassNoteSection['table']> }) {
   )
 }
 
+/** Russian on top, Spanish below (side by side squeezes the Russian on a phone). */
 function Pairs({ items }: { items: { ru: string; es: string; noteEs?: string }[] }) {
   return (
     <ul className="divide-y divide-line">
       {items.map((p, i) => (
-        <li key={i} className="flex items-baseline gap-3 py-2">
-          <div className="min-w-0 flex-1">
-            <span className="ru text-lg leading-snug">{p.ru}</span> <Speak text={p.ru} size="sm" className="ml-1 align-middle" />
-            {p.noteEs && <div className="text-xs text-muted"><Mixed text={p.noteEs} /></div>}
-          </div>
-          <span className="text-right text-sm text-muted">{p.es}</span>
+        <li key={i} className="py-2">
+          <div className="ru flex items-start gap-2 text-lg leading-snug"><span className="flex-1">{p.ru}</span><Speak text={p.ru} size="sm" /></div>
+          <div className="text-sm text-muted">{p.es}</div>
+          {p.noteEs && <div className="text-xs text-muted/80"><InlineMd text={p.noteEs} /></div>}
         </li>
       ))}
     </ul>
@@ -85,7 +84,7 @@ export function ClassNoteBody({ note }: { note: ClassNote }) {
               <li key={i} className="rounded-md border border-line p-3">
                 <div className="ru text-lg leading-snug"><span className="text-brick line-through decoration-1">{m.said}</span></div>
                 <div className="ru flex items-start gap-2 text-lg leading-snug"><span className="flex-1">✓ {m.correct}</span><Speak text={m.correct} size="sm" /></div>
-                <div className="mt-1 text-sm text-muted"><Mixed text={m.whyEs} />{m.who && <span className="italic"> — {m.who}</span>}</div>
+                <div className="mt-1 text-sm text-muted"><InlineMd text={m.whyEs} />{m.who && <span className="italic"> — {m.who}</span>}</div>
               </li>
             ))}
           </ul>
@@ -93,7 +92,7 @@ export function ClassNoteBody({ note }: { note: ClassNote }) {
       ) : null}
 
       {note.exercisesEs?.length ? (
-        <><H>Ejercicios trabajados</H><ul className="list-disc space-y-1 pl-5">{note.exercisesEs.map((e, i) => <li key={i}><Mixed text={e} /></li>)}</ul></>
+        <><H>Ejercicios trabajados</H><ul className="list-disc space-y-1 pl-5">{note.exercisesEs.map((e, i) => <li key={i}><InlineMd text={e} /></li>)}</ul></>
       ) : null}
       {note.homeworkEs && (<><H>Tarea</H><Markdown text={note.homeworkEs} /></>)}
       {note.reviewEs && (<><H>Puntos a repasar</H><Markdown text={note.reviewEs} /></>)}
@@ -116,7 +115,7 @@ export function ClassNotesList({ notes }: { notes: ClassNote[] }) {
           <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => setOpen(open === n.id ? null : n.id)}>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-bold text-muted">Clase {n.number} · {noteDate(n.date)}{n.inferred ? ' · inferida' : ''}</div>
-              <div className="font-bold leading-snug"><Mixed text={n.titleEs} /></div>
+              <div className="font-bold leading-snug"><InlineMd text={n.titleEs} /></div>
             </div>
             <Icon name="chevron" size={18} className={`shrink-0 text-muted transition-transform ${open === n.id ? 'rotate-90' : ''}`} />
           </button>

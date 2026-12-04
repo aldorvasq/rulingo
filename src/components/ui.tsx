@@ -35,17 +35,23 @@ export function GapSentence({ text, fill, fillClass = '' }: { text: string; fill
  * Very small markdown: paragraphs, "- " lists, **bold**, *italic*. Content is our own JSON.
  * Bold runs that contain Cyrillic are set in the Russian serif so examples stand out.
  */
+/** **bold** and *italic* inside one line (no paragraphs). */
+export function inlineMarkdown(s: string): ReactNode[] {
+  return s.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+    if (part.startsWith('**') && part.length > 4) {
+      const inner = part.slice(2, -2)
+      return <strong key={i} className={/[а-яё]/i.test(inner) ? 'ru text-[1.08em]' : ''}>{inner}</strong>
+    }
+    if (part.startsWith('*') && part.length > 2) return <em key={i}><Mixed text={part.slice(1, -1)} /></em>
+    return <Mixed key={i} text={part} ruClass="text-[1.06em]" />
+  })
+}
+
+export const InlineMd = ({ text }: { text: string }) => <>{inlineMarkdown(text)}</>
+
 export function Markdown({ text }: { text: string }) {
   const blocks = useMemo(() => text.split(/\n{2,}/), [text])
-  const inline = (s: string): ReactNode[] =>
-    s.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
-      if (part.startsWith('**')) {
-        const inner = part.slice(2, -2)
-        return <strong key={i} className={/[а-яё]/i.test(inner) ? 'ru text-[1.08em]' : ''}>{inner}</strong>
-      }
-      if (part.startsWith('*') && part.length > 2) return <em key={i}><Mixed text={part.slice(1, -1)} /></em>
-      return <Mixed key={i} text={part} ruClass="text-[1.06em]" />
-    })
+  const inline = inlineMarkdown
   return (
     <div className="space-y-2 leading-relaxed">
       {blocks.map((b, i) => {
