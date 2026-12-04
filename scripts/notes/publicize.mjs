@@ -11,25 +11,18 @@ import { join } from 'node:path'
 const [dir, ...only] = process.argv.slice(2)
 if (!dir) throw new Error('usage: publicize.mjs <private class-notes dir> [ids…]')
 const names = JSON.parse(readFileSync(join(dir, 'names.json'), 'utf8'))
-const OUT = join(import.meta.dirname, '..', '..', 'content', 'class-notes')
+const OUT = process.env.OUT ?? join(import.meta.dirname, '..', '..', 'content', 'class-notes')
 
-// Longest names first, so «Абрахам» is replaced before «Абрам» could match inside it.
+// Longest names first, so «Абрахам» is replaced before «Абрам» could match inside it. Only exact spellings are
+// replaced (list declined forms — Абра́ма, Абра́му — as their own keys); the leak check below looks for the bare
+// stem, so a form missing from names.json stops the script instead of slipping through.
 const order = Object.keys(names).sort((a, b) => b.length - a.length)
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const word = (n) => new RegExp(`(?<![\\p{L}])${esc(n)}(?![\\p{L}])`, 'gu')
-// Russian names decline (Абра́ма, Херардо stays): match the stem plus a case ending.
-const stem = (n) => n.replace(/[аяоеь]$/u, '')
-const ruWord = (n) => new RegExp(`(?<![\\p{L}])${esc(stem(n))}(а|я|у|ю|ом|ем|ой|ей|е|ы|и)?(?![\\p{L}])`, 'gu')
-const isRu = (n) => /[а-яё]/i.test(n)
+const plain = (s) => s.normalize('NFD').replace(/\u0301/g, '').normalize('NFC')
+const word = (n) => new RegExp(`(?<![\\p{L}\\u0301])${esc(n)}(?![\\p{L}\\u0301])`, 'gu')
+const stem = (n) => plain(n).slice(0, Math.max(4, plain(n).length - 2)).toLowerCase()
 
-function rename(s) {
-  for (const n of order) {
-    const to = names[n]
-    if (isRu(n)) s = s.replace(ruWord(n), (_, end = '') => stem(to) + (end || (to !== stem(to) ? to.slice(-1) : '')))
-    else s = s.replace(word(n), to)
-  }
-  return s
-}
+const rename = (s) => order.reduce((acc, n) => acc.replace(word(n), names[n]), s)
 
 function walk(v) {
   if (typeof v === 'string') return rename(v)
@@ -45,8 +38,8 @@ for (const f of readdirSync(dir).filter((f) => /^clase-\d+\.json$/.test(f))) {
   delete note.pdf
   note.sections = note.sections?.map(({ image, captionEs, ...s }) => s)
   const pub = walk(note)
-  const text = JSON.stringify(pub)
-  const leaked = order.filter((n) => (isRu(n) ? ruWord(n) : word(n)).test(text))
+  const text = plain(JSON.stringify(pub)).toLowerCase()
+  const leaked = [...new Set(order.map(stem))].filter((st) => text.includes(st))
   if (leaked.length) throw new Error(`${id}: real names left after renaming: ${leaked.join(', ')}`)
   writeFileSync(join(OUT, f), JSON.stringify(pub, null, 2) + '\n')
   console.log(`${id}: public copy written`)
