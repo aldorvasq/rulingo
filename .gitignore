@@ -25,3 +25,6 @@ scripts/images/out/
 
 # Lesson drafts before review (merged into content/ once checked)
 drafts/
+
+# Private app content (lives only in the private repo rulingo-private; see src/private/)
+/private/

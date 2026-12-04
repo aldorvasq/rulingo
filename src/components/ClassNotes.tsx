@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import type { ClassNote, ClassNoteSection } from '../content/types'
+import { noteDate } from '../content/classNotes'
+import { privateContent } from 'virtual:private'
+import { Icon, Markdown, Mixed } from './ui'
+import { Speak } from './Speak'
+
+const hasCyrillic = (s: string) => /[а-яё]/i.test(s)
+
+function Table({ t }: { t: NonNullable<ClassNoteSection['table']> }) {
+  return (
+    <div className="overflow-x-auto">
+      {t.caption && <div className="mb-1 text-sm font-bold text-muted"><Mixed text={t.caption} /></div>}
+      <table className="w-full border-collapse text-[15px]">
+        {t.headers && (
+          <thead><tr>{t.headers.map((h, j) => <th key={j} className="border border-line bg-soft px-2 py-1.5 text-left font-bold"><Mixed text={h} /></th>)}</tr></thead>
+        )}
+        <tbody>
+          {t.rows.map((r, j) => (
+            <tr key={j}>
+              {r.map((cell, k) => (
+                <td key={k} className={`border border-line px-2 py-1.5 ${hasCyrillic(cell) ? 'ru text-[17px]' : 'text-muted'}`}><Mixed text={cell} /></td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function Pairs({ items }: { items: { ru: string; es: string; noteEs?: string }[] }) {
+  return (
+    <ul className="divide-y divide-line">
+      {items.map((p, i) => (
+        <li key={i} className="flex items-baseline gap-3 py-2">
+          <div className="min-w-0 flex-1">
+            <span className="ru text-lg leading-snug">{p.ru}</span> <Speak text={p.ru} size="sm" className="ml-1 align-middle" />
+            {p.noteEs && <div className="text-xs text-muted"><Mixed text={p.noteEs} /></div>}
+          </div>
+          <span className="text-right text-sm text-muted">{p.es}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const H = ({ children }: { children: string }) => <h4 className="mt-5 mb-2 text-sm font-bold uppercase tracking-wide text-muted">{children}</h4>
+
+export function ClassNoteBody({ note }: { note: ClassNote }) {
+  const pdf = note.pdf ? privateContent.notePdfs[note.pdf] : undefined
+  return (
+    <div className="text-[15px]">
+      {note.inferred && (
+        <p className="mb-3 rounded-md bg-soft px-3 py-2 text-sm"><strong>Resumen inferido:</strong> esta clase no se grabó; se reconstruyó a partir de las clases de antes y después.</p>
+      )}
+      <Markdown text={note.summaryEs} />
+      {note.recordingNoteEs && <p className="mt-2 text-xs text-muted">{note.recordingNoteEs}</p>}
+
+      {note.sections?.map((s, i) => (
+        <section key={i}>
+          <H>{s.titleEs}</H>
+          <div className="space-y-3">
+            {s.markdown && <Markdown text={s.markdown} />}
+            {s.table && <Table t={s.table} />}
+            {s.examples?.length ? <Pairs items={s.examples} /> : null}
+            {s.image && privateContent.noteImages[s.image] && (
+              <figure>
+                <img src={privateContent.noteImages[s.image]} alt={s.captionEs ?? ''} loading="lazy" className="w-full rounded-md border border-line" />
+                {s.captionEs && <figcaption className="mt-1 text-xs text-muted">{s.captionEs}</figcaption>}
+              </figure>
+            )}
+          </div>
+        </section>
+      ))}
+
+      {note.vocab?.length ? (<><H>Vocabulario nuevo</H><Pairs items={note.vocab} /></>) : null}
+      {note.phrases?.length ? (<><H>Frases y ejemplos de clase</H><Pairs items={note.phrases} /></>) : null}
+
+      {note.mistakes?.length ? (
+        <>
+          <H>Errores comunes</H>
+          <ul className="space-y-2.5">
+            {note.mistakes.map((m, i) => (
+              <li key={i} className="rounded-md border border-line p-3">
+                <div className="ru text-lg leading-snug"><span className="text-brick line-through decoration-1">{m.said}</span></div>
+                <div className="ru flex items-start gap-2 text-lg leading-snug"><span className="flex-1">✓ {m.correct}</span><Speak text={m.correct} size="sm" /></div>
+                <div className="mt-1 text-sm text-muted"><Mixed text={m.whyEs} />{m.who && <span className="italic"> — {m.who}</span>}</div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      {note.exercisesEs?.length ? (
+        <><H>Ejercicios trabajados</H><ul className="list-disc space-y-1 pl-5">{note.exercisesEs.map((e, i) => <li key={i}><Mixed text={e} /></li>)}</ul></>
+      ) : null}
+      {note.homeworkEs && (<><H>Tarea</H><Markdown text={note.homeworkEs} /></>)}
+      {note.reviewEs && (<><H>Puntos a repasar</H><Markdown text={note.reviewEs} /></>)}
+
+      {pdf && (
+        <a href={pdf} target="_blank" rel="noreferrer" className="btn btn-ghost mt-5 w-full"><Icon name="down" size={18} /> Abrir el PDF de la clase</a>
+      )}
+    </div>
+  )
+}
+
+/** The lesson's class notes, newest first; the newest one starts open. */
+export function ClassNotesList({ notes }: { notes: ClassNote[] }) {
+  const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date))
+  const [open, setOpen] = useState<string | null>(sorted[0]?.id ?? null)
+  return (
+    <div className="space-y-3">
+      {sorted.map((n) => (
+        <section key={n.id} className="card overflow-hidden">
+          <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => setOpen(open === n.id ? null : n.id)}>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-bold text-muted">Clase {n.number} · {noteDate(n.date)}{n.inferred ? ' · inferida' : ''}</div>
+              <div className="font-bold leading-snug"><Mixed text={n.titleEs} /></div>
+            </div>
+            <Icon name="chevron" size={18} className={`shrink-0 text-muted transition-transform ${open === n.id ? 'rotate-90' : ''}`} />
+          </button>
+          {open === n.id && <div className="border-t border-line p-4"><ClassNoteBody note={n} /></div>}
+        </section>
+      ))}
+    </div>
+  )
+}

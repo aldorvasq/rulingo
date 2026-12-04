@@ -137,3 +137,41 @@ export interface ExtraPack {
   lessons?: (Partial<Lesson> & { id: string })[]
   sneakIns?: (VocabItem & { lessonId?: string })[]
 }
+
+/** Summary of one class (content/class-notes/clase-NN.json). Written from the class recording, or inferred
+ *  from the classes around it when it wasn't recorded. The private app has its own copy with real names,
+ *  screenshots and the PDF (private/class-notes/); the public copy uses changed names and no book images. */
+export interface ClassNote {
+  id: string
+  number: number
+  /** YYYY-MM-DD */
+  date: string
+  lessons: string[]
+  inferred?: boolean
+  titleEs: string
+  /** Markdown: what was done in class, 3–5 lines. */
+  summaryEs: string
+  /** Anything worth saying about the recording itself (cut short, hard to hear…). */
+  recordingNoteEs?: string
+  sections?: ClassNoteSection[]
+  vocab?: { ru: string; es: string; noteEs?: string }[]
+  phrases?: { ru: string; es: string; noteEs?: string }[]
+  exercisesEs?: string[]
+  homeworkEs?: string
+  /** Mistakes made in class, written so others can learn from them. */
+  mistakes?: { said: string; correct: string; whyEs: string; who?: string }[]
+  /** Points to review / doubts that came up. Markdown. */
+  reviewEs?: string
+  /** Private copy only: the PDF's file name in private/class-notes/pdf/. */
+  pdf?: string
+}
+
+export interface ClassNoteSection {
+  titleEs: string
+  markdown?: string
+  table?: { caption?: string; headers?: string[]; rows: string[][] }
+  examples?: { ru: string; es: string }[]
+  /** Private copy only: file name in private/class-notes/img/. */
+  image?: string
+  captionEs?: string
+}

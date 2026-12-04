@@ -2,11 +2,21 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { released } from './src/content/release'
 
 // Served from the domain root by default (Cloudflare Pages / Netlify). The GitHub Pages workflow
 // sets BASE_PATH=/<repo>/ because Pages serves project sites from a subfolder.
 const base = process.env.BASE_PATH ?? '/'
+
+// The private app (repo rulingo-private) is this same code plus a private/ folder with copyrighted book pages
+// and class notes with real names. It is built with RULINGO_PRIVATE=1; every other build resolves
+// `virtual:private` to an empty module, so nothing from private/ can end up on the public site.
+const PRIVATE = process.env.RULINGO_PRIVATE === '1'
+if (PRIVATE && process.env.GITHUB_ACTIONS) throw new Error('The private app is never built on GitHub Actions (it would be published).')
+if (PRIVATE && !existsSync('private')) throw new Error('RULINGO_PRIVATE=1 but there is no private/ folder here.')
+const privateModule = fileURLToPath(new URL(PRIVATE ? './src/private/real.ts' : './src/private/none.ts', import.meta.url))
 
 /** Lessons drafted ahead stay out of the bundle until released: smaller download, nothing to peek at. */
 const onlyReleased = {
@@ -28,6 +38,7 @@ export default defineConfig({
   define: { __BUILD__: JSON.stringify(new Date().toISOString()) },
   // Content JSON is bundled into the main chunk on purpose (works offline, one request).
   build: { chunkSizeWarningLimit: 2000 },
+  resolve: { alias: { 'virtual:private': privateModule } },
   plugins: [
     onlyReleased,
     react(),
@@ -37,8 +48,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'ру · práctica de ruso',
-        short_name: 'ру',
+        name: PRIVATE ? 'ру · privado' : 'ру · práctica de ruso',
+        short_name: PRIVATE ? 'ру·p' : 'ру',
         description: 'Practica ruso con el contenido de Точка Ру A1',
         lang: 'es',
         theme_color: '#2f4a6d',
@@ -63,6 +74,8 @@ export default defineConfig({
           { urlPattern: /\/audio\/.*\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'audio', expiration: { maxEntries: 4000 }, rangeRequests: true } },
           { urlPattern: /\/img\/vocab\/.*\.jpg$/, handler: 'CacheFirst', options: { cacheName: 'vocab-images', expiration: { maxEntries: 400 } } },
           { urlPattern: /\/img\/(murals|colour|food|scenes)\/.*\.(jpg|png)$/, handler: 'CacheFirst', options: { cacheName: 'mural-images', expiration: { maxEntries: 300 } } },
+          // Private app: book pages, class screenshots and PDFs (emitted as hashed assets).
+          { urlPattern: /\/assets\/.*\.(jpg|jpeg|pdf)$/, handler: 'CacheFirst', options: { cacheName: 'private-assets', expiration: { maxEntries: 800 } } },
         ],
       },
     }),

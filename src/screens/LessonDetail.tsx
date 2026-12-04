@@ -7,8 +7,12 @@ import { navigate } from '../lib/router'
 import { Header, Icon, Markdown, Mixed, ProgressBar, TopicTitle } from '../components/ui'
 import { TopicList } from '../components/TopicList'
 import { ExampleLine, Speak } from '../components/Speak'
+import { ClassNotesList } from '../components/ClassNotes'
+import { BookPages } from '../components/BookPages'
+import { notesForLesson } from '../content/classNotes'
+import { privateContent } from 'virtual:private'
 
-type Tab = 'grammar' | 'vocab' | 'phrases' | 'readings'
+type Tab = 'grammar' | 'vocab' | 'phrases' | 'readings' | 'class' | 'book'
 const DOT: Record<string, string> = { nuevo: 'bg-line', aprendiendo: 'bg-brick', conocido: 'bg-gold', dominado: 'bg-ok' }
 const hasCyrillic = (s: string) => /[а-яё]/i.test(s)
 
@@ -25,11 +29,15 @@ export function LessonDetail({ id }: { id: string }) {
   const locked = compareLessonIds(lesson.id, settings.coveredUpTo) > 0
   const isCurrent = settings.focusLessons.includes(lesson.id)
   const m = lessonMastery(lesson, progress)
+  const notes = notesForLesson(lesson.id)
+  const hasBook = !!privateContent.book?.books.some((b) => b.lessonStart[lesson.id])
   const tabs = ([
     ['grammar', 'Gramática', lesson.grammar?.length ?? 0],
     ['vocab', 'Vocabulario', (lesson.vocab?.length ?? 0) + lesson.sneakIns.length],
     ['phrases', 'Frases', lesson.phrases?.length ?? 0],
     ['readings', 'Lecturas', lesson.readings?.length ?? 0],
+    ['class', 'Clases', notes.length],
+    ['book', 'Libro', hasBook ? 1 : 0],
   ] as [Tab, string, number][]).filter((t) => t[2] > 0)
 
   return (
@@ -95,7 +103,7 @@ export function LessonDetail({ id }: { id: string }) {
           {tabs.map(([t, label, count]) => (
             <button key={t} onClick={() => setTab(t)}
               className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-bold ${tab === t ? 'border-brand text-brand' : 'border-transparent text-muted'}`}>
-              {label} <span className="font-normal">{count}</span>
+              {label} {t !== 'book' && <span className="font-normal">{count}</span>}
             </button>
           ))}
         </div>
@@ -169,6 +177,9 @@ export function LessonDetail({ id }: { id: string }) {
             ))}
           </section>
         )}
+
+        {tab === 'class' && <ClassNotesList notes={notes} />}
+        {tab === 'book' && <BookPages lessonId={lesson.id} />}
 
         {tab === 'readings' && (
           <div className="space-y-3">
