@@ -64,7 +64,7 @@ export function ClassNoteBrief({ note }: { note: ClassNote }) {
       <ol className="space-y-1.5">
         {b.activities.map((a, i) => (
           <li key={i} className="flex gap-3">
-            <span className="w-11 shrink-0 pt-0.5 text-right text-xs tabular-nums text-muted">{a.time ?? ''}</span>
+            <span className="w-11 shrink-0 pt-0.5 text-right text-xs tabular-nums text-muted">{a.time ?? '•'}</span>
             <span className="min-w-0 flex-1"><InlineMd text={a.textEs} /></span>
           </li>
         ))}
