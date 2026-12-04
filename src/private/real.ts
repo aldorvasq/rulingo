@@ -6,7 +6,7 @@ import type { BookIndex, PrivateContent } from './types'
 const base = (p: string) => p.split('/').pop()!
 const byName = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [base(k), v]))
 
-const notes = import.meta.glob<ClassNote>('/private/class-notes/*.json', { eager: true, import: 'default' })
+const notes = import.meta.glob<ClassNote>('/private/class-notes/clase-*.json', { eager: true, import: 'default' })
 const images = import.meta.glob<string>('/private/class-notes/img/*.{jpg,jpeg,png}', { eager: true, query: '?url', import: 'default' })
 const pdfs = import.meta.glob<string>('/private/class-notes/pdf/*.pdf', { eager: true, query: '?url', import: 'default' })
 const pages = import.meta.glob<string>('/private/book/*/*.jpg', { eager: true, query: '?url', import: 'default' })
