@@ -46,14 +46,51 @@ function Pairs({ items }: { items: { ru: string; es: string; noteEs?: string }[]
 
 const H = ({ children }: { children: string }) => <h4 className="mt-5 mb-2 text-sm font-bold uppercase tracking-wide text-muted">{children}</h4>
 
-export function ClassNoteBody({ note }: { note: ClassNote }) {
-  const pdf = note.pdf ? privateContent.notePdfs[note.pdf] : undefined
+const Line = ({ label, text }: { label: string; text?: string }) =>
+  text ? <p className="mt-3"><span className="font-bold">{label}:</span> <InlineMd text={text} /></p> : null
+
+/** The short summary: what was done in class, in order, with where each part starts in the recording. */
+export function ClassNoteBrief({ note }: { note: ClassNote }) {
+  const b = note.brief
+  if (!b) return null
   return (
-    <div className="text-[15px]">
+    <div className="text-[15px] leading-relaxed">
       {note.inferred && (
         <p className="mb-3 rounded-md bg-soft px-3 py-2 text-sm"><strong>Resumen inferido:</strong> esta clase no se grabó; se reconstruyó a partir de las clases de antes y después.</p>
       )}
-      <Markdown text={note.summaryEs} />
+      <p className="text-sm text-muted"><InlineMd text={b.lessonEs} />{b.materialEs && <> · <InlineMd text={b.materialEs} /></>}</p>
+      <Line label="Continúa" text={b.continuesEs} />
+      <H>Qué se hizo</H>
+      <ol className="space-y-1.5">
+        {b.activities.map((a, i) => (
+          <li key={i} className="flex gap-3">
+            <span className="w-11 shrink-0 pt-0.5 text-right text-xs tabular-nums text-muted">{a.time ?? ''}</span>
+            <span className="min-w-0 flex-1"><InlineMd text={a.textEs} /></span>
+          </li>
+        ))}
+      </ol>
+      {b.activities.some((a) => a.time) && <p className="mt-1 pl-14 text-xs text-muted">Minuto de la grabación donde empieza cada parte.</p>}
+      {b.conceptsEs?.length ? (
+        <>
+          <H>Conceptos nuevos</H>
+          <ul className="list-disc space-y-1 pl-5">
+            {b.conceptsEs.map((c, i) => <li key={i}><InlineMd text={c.textEs} />{c.sourceEs && <span className="text-sm italic text-muted"> — <InlineMd text={c.sourceEs} /></span>}</li>)}
+          </ul>
+        </>
+      ) : null}
+      <Line label="Correcciones frecuentes" text={b.correctionsEs} />
+      <Line label="Tarea" text={b.homeworkEs} />
+      <Line label="Quedó pendiente" text={b.pendingEs} />
+      <Line label="Notas" text={b.notesEs} />
+    </div>
+  )
+}
+
+/** The long version (private app): explanations, examples, mistakes. */
+export function ClassNoteBody({ note }: { note: ClassNote }) {
+  return (
+    <div className="text-[15px]">
+      {note.summaryEs && <Markdown text={note.summaryEs} />}
       {note.recordingNoteEs && <p className="mt-2 text-xs text-muted">{note.recordingNoteEs}</p>}
 
       {note.sections?.map((s, i) => (
@@ -96,11 +133,27 @@ export function ClassNoteBody({ note }: { note: ClassNote }) {
       ) : null}
       {note.homeworkEs && (<><H>Tarea</H><Markdown text={note.homeworkEs} /></>)}
       {note.reviewEs && (<><H>Puntos a repasar</H><Markdown text={note.reviewEs} /></>)}
-
-      {pdf && (
-        <a href={pdf} target="_blank" rel="noreferrer" className="btn btn-ghost mt-5 w-full"><Icon name="down" size={18} /> Abrir el PDF de la clase</a>
-      )}
     </div>
+  )
+}
+
+function ClassNoteView({ note }: { note: ClassNote }) {
+  const [full, setFull] = useState(false)
+  const pdf = note.pdf ? privateContent.notePdfs[note.pdf] : undefined
+  const hasFull = !!(note.sections?.length || note.mistakes?.length || note.vocab?.length)
+  return (
+    <>
+      {note.brief ? <ClassNoteBrief note={note} /> : <ClassNoteBody note={note} />}
+      {note.brief && hasFull && (
+        <>
+          <button className="btn btn-ghost mt-5 w-full" onClick={() => setFull(!full)}>{full ? 'Ocultar el resumen completo' : 'Ver el resumen completo'}</button>
+          {full && <div className="mt-4 border-t border-line pt-2"><ClassNoteBody note={note} /></div>}
+        </>
+      )}
+      {pdf && (
+        <a href={pdf} target="_blank" rel="noreferrer" className="btn btn-ghost mt-3 w-full"><Icon name="down" size={18} /> PDF del resumen completo</a>
+      )}
+    </>
   )
 }
 
@@ -119,7 +172,7 @@ export function ClassNotesList({ notes }: { notes: ClassNote[] }) {
             </div>
             <Icon name="chevron" size={18} className={`shrink-0 text-muted transition-transform ${open === n.id ? 'rotate-90' : ''}`} />
           </button>
-          {open === n.id && <div className="border-t border-line p-4"><ClassNoteBody note={n} /></div>}
+          {open === n.id && <div className="border-t border-line p-4"><ClassNoteView note={n} /></div>}
         </section>
       ))}
     </div>

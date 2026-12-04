@@ -149,8 +149,10 @@ export interface ClassNote {
   lessons: string[]
   inferred?: boolean
   titleEs: string
-  /** Markdown: what was done in class, 3–5 lines. */
-  summaryEs: string
+  /** The short summary: what was done in class (this is what the app shows first). */
+  brief?: ClassNoteBrief
+  /** Long version (private copy only from now on). Markdown: what was done in class, 3–5 lines. */
+  summaryEs?: string
   /** Anything worth saying about the recording itself (cut short, hard to hear…). */
   recordingNoteEs?: string
   sections?: ClassNoteSection[]
@@ -164,6 +166,21 @@ export interface ClassNote {
   reviewEs?: string
   /** Private copy only: the PDF's file name in private/class-notes/pdf/. */
   pdf?: string
+}
+
+export interface ClassNoteBrief {
+  lessonEs: string
+  materialEs?: string
+  /** Which earlier class this one continues. */
+  continuesEs?: string
+  /** In order; `time` = where it starts in the recording (m:ss). */
+  activities: { time?: string; textEs: string }[]
+  /** Only genuinely new concepts (not extra vocabulary), with where they were explained. */
+  conceptsEs?: { textEs: string; sourceEs?: string }[]
+  correctionsEs?: string
+  homeworkEs?: string
+  pendingEs?: string
+  notesEs?: string
 }
 
 export interface ClassNoteSection {

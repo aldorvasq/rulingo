@@ -2,9 +2,9 @@
 //   node scripts/notes/publicize.mjs ~/Projects/rulingo-private/private/class-notes [clase-28 …]
 //
 // The private notes have classmates' real names, screenshots (book pages, Zoom) and the PDF. The public copy
-// (content/class-notes/) replaces every name with the pseudonym from <dir>/names.json — {"Real": "Pseudonym"},
-// one entry per spelling, Latin and Cyrillic — and drops images and the PDF. It refuses to write a note that
-// still contains a real name.
+// (content/class-notes/) keeps only the short summary (brief), replaces every name with the pseudonym from
+// <dir>/names.json — {"Real": "Pseudonym"}, one entry per spelling, Latin and Cyrillic — and refuses to write a
+// note that still contains a real name.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -34,10 +34,11 @@ function walk(v) {
 for (const f of readdirSync(dir).filter((f) => /^clase-\d+\.json$/.test(f))) {
   const id = f.replace('.json', '')
   if (only.length && !only.includes(id)) continue
-  const note = JSON.parse(readFileSync(join(dir, f), 'utf8'))
-  delete note.pdf
-  note.sections = note.sections?.map(({ image, captionEs, ...s }) => s)
-  const pub = walk(note)
+  const full = JSON.parse(readFileSync(join(dir, f), 'utf8'))
+  // The public app shows only the short summary; explanations, examples, mistakes and PDFs stay private.
+  const { id: _id, number, date, lessons, inferred, titleEs, brief } = full
+  if (!brief) throw new Error(`${id}: no short summary (brief) yet`)
+  const pub = walk({ id: full.id, number, date, lessons, ...(inferred ? { inferred } : {}), titleEs, brief })
   const text = plain(JSON.stringify(pub)).toLowerCase()
   const leaked = [...new Set(order.map(stem))].filter((st) => text.includes(st))
   if (leaked.length) throw new Error(`${id}: real names left after renaming: ${leaked.join(', ')}`)
