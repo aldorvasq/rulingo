@@ -1,0 +1,70 @@
+{
+  "id": "clase-10",
+  "number": 10,
+  "date": "2026-10-01",
+  "lessons": [
+    "3.4"
+  ],
+  "titleEs": "Inicio de 3.4 «Но́вые сосе́ди»: números 1 y 2, adjetivo y adverbio, **мне нра́вится**",
+  "brief": {
+    "lessonEs": "3.4 «Но́вые сосе́ди»",
+    "materialEs": "Libro, p. 66 (texto 1А y tabla «Adjectives»); Cuaderno, p. 59 (tarea)",
+    "continuesEs": "primera clase de vuelta con «Точка Ру», después del mes de repaso con «Жили-были». La maestra retoma las terminaciones de los adjetivos que se prepararon en ese mes (clases 08 y 09) y empieza contestando una duda de la tarea de la clase 09.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Mientras llegan los demás, duda de un alumno sobre la tarea: cómo decir «dos perros», «dos hermanos». Explicación en el pizarrón de los números 1 y 2 con sustantivos, y de las palabras que no cambian (пальто́, ра́дио, метро́)."
+      },
+      {
+        "time": "19:10",
+        "textEs": "Presentación del capítulo 3.4 (gramática: adjetivo y adverbio; léxico: colores, carácter, наверху́ / внизу́, мне нра́вится) y conversación: ¿vives en casa o en departamento?, ¿cómo son tus vecinos?"
+      },
+      {
+        "time": "26:30",
+        "textEs": "Pizarrón: шум → шу́мный y su adverbio; diferencia con гро́мкий / гро́мко; antónimo ти́хий."
+      },
+      {
+        "time": "35:30",
+        "textEs": "Palabras del recuadro amarillo y наверху́ / внизу́ (p. 66)."
+      },
+      {
+        "time": "40:00",
+        "textEs": "Texto 1А «Но́вые сосе́ди»: lo lee la maestra, lectura en silencio (unos 10 min) y lectura en voz alta por turnos, con dudas de vocabulario y pronunciación (в / во, но / на)."
+      },
+      {
+        "time": "1:09:50",
+        "textEs": "Segunda lectura de la maestra y preguntas del texto: «Каки́е сосе́ди хоро́шие? Каки́е плохи́е?»"
+      },
+      {
+        "time": "1:13:40",
+        "textEs": "Pizarrón: **мне нра́вится / нра́вятся**."
+      },
+      {
+        "time": "1:18:40",
+        "textEs": "Tabla «Adjectives» de la p. 66: repaso formal de las terminaciones que se vieron con «Жили-были»."
+      },
+      {
+        "time": "1:22:00",
+        "textEs": "Tarea, recapitulación y, al final, los alumnos cuentan cómo son sus propios vecinos."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Números 1 y 2 con sustantivos**: género de оди́н / одна́ / одно́ / одни́ y de два / две, y la terminación del sustantivo después de 2 (con los masculinos en -а / -я como caso aparte)",
+        "sourceEs": "pizarrón, min 1–17"
+      },
+      {
+        "textEs": "**Adjetivo y adverbio** (шу́мный → шу́мно, гро́мкий → гро́мко), y cuándo se usa шу́мно o гро́мко",
+        "sourceEs": "pizarrón, min 26–33; recuadro «adjective vs. adverb», p. 66"
+      },
+      {
+        "textEs": "**Мне нра́вится / нра́вятся** con мне, тебе́, ему́, ей, нам, вам, им; la negación va antes del verbo",
+        "sourceEs": "pizarrón, min 1:13–1:18"
+      }
+    ],
+    "correctionsEs": "género del sustantivo con два / две, terminación del adjetivo con sustantivos femeninos, lectura de «но» (no «на»), acento de катастро́фа, двор (patio) y дрова́ (leña).",
+    "homeworkEs": "Cuaderno, p. 59, ej. 1А: escribir la pregunta con Како́й? Кака́я? Како́е? Каки́е? para cada frase. Para el martes 6 de octubre.",
+    "pendingEs": "Ej. 1Б (p. 66) y el resto de la lección 3.4.",
+    "notesEs": "Hay tres grabaciones; los minutos son los de la de Zoom (19:06–20:34). La grabación del celular cubre 19:00–19:30 y la de pantalla, 19:32–20:34."
+  }
+}
