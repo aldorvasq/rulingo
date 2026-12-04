@@ -1,0 +1,66 @@
+{
+  "id": "clase-09",
+  "number": 9,
+  "date": "2026-09-29",
+  "lessons": [],
+  "titleEs": "Adverbios, нигде́ / ничего́, posesivos, «Наш го́род»; **хоте́ть, мочь, до́лжен**",
+  "brief": {
+    "lessonEs": "«Жили-были» A1, final del урок 7 y урок 8",
+    "materialEs": "ejercicios del урок 7, chistes, урок 8 (posesivos, texto «Наш го́род», хоте́ть / мочь / до́лжен, agenda de Klaus)",
+    "continuesEs": "las clases 07 y 08 (no grabadas): la maestra dice que ahí ya se leyeron chistes, se empezó la lista de palabras del урок 8 y se vieron las terminaciones de los adjetivos (како́й, кака́я, како́е, каки́е).",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Adverbios con «Как?»: preguntas personales («Как ты говори́шь по-ру́сски?») y ejercicio de completar con antónimos (урок 7). En el pizarrón: **давно́ / неда́вно**."
+      },
+      {
+        "time": "8:40",
+        "textEs": "Lectura de dos chistes (шу́тки): «Где ты рабо́таешь? — Нигде́ не рабо́таю…» y el de Во́вочка con el verbo **стоя́ть**. Diferencia entre шу́тка y анекдо́т."
+      },
+      {
+        "time": "16:00",
+        "textEs": "Pizarrón: **нигде́** y **ничего́** con la «не» obligatoria."
+      },
+      {
+        "time": "28:30",
+        "textEs": "Урок 8: **Чей? Чья? Чьё? Чьи?** y los posesivos, practicados con objetos del salón (рюкза́к, слова́рь, ча́шка, бу́лочка, пальто́, газе́ты)."
+      },
+      {
+        "time": "42:00",
+        "textEs": "Palabras del урок 8 (antónimos) y lectura frase por frase del texto «Наш го́род» (San Petersburgo), con comentarios culturales de la maestra."
+      },
+      {
+        "time": "57:10",
+        "textEs": "Repaso de las terminaciones de los adjetivos y juego de antónimos."
+      },
+      {
+        "time": "59:10",
+        "textEs": "**хоте́ть** y **мочь** (conjugación) y **до́лжен / должна́ / должны́** + infinitivo, en el pizarrón; cada alumno dice una frase."
+      },
+      {
+        "time": "1:10:25",
+        "textEs": "Agenda de Klaus: «Что до́лжен де́лать Кла́ус…?» y los días de la semana, con el origen de cada nombre."
+      },
+      {
+        "time": "1:16:40",
+        "textEs": "Cierre."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Нигде́ / ничего́** + **не** (doble negación obligatoria)",
+        "sourceEs": "pizarrón, min 16"
+      },
+      {
+        "textEs": "Conjugación de **хоте́ть** y **мочь** (irregulares)",
+        "sourceEs": "урок 8 y explicación oral, min 59"
+      },
+      {
+        "textEs": "**До́лжен / должна́ / должны́** + infinitivo (cambia por género y número, no por persona)",
+        "sourceEs": "pizarrón, min 1:02"
+      }
+    ],
+    "correctionsEs": "concordancia del posesivo con el género del objeto, responder con «Я ду́маю, что…».",
+    "notesEs": "Diego se une al grupo en esta clase. La maestra anuncia que es la última clase de repaso con «Жили-были»: el jueves 1 de octubre se empieza «Точка Ру»."
+  }
+}
