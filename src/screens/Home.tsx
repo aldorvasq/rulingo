@@ -9,6 +9,7 @@ import { Icon, Logo, ProgressBar, Section, TopicTitle } from '../components/ui'
 import { InstallBanner } from '../components/InstallPrompt'
 import { DailyHero } from '../components/Culture'
 import { ScheduleCard } from '../components/ScheduleCard'
+import { classNotes } from '../content/classNotes'
 import { exportProgress } from '../state/backup'
 import { TopicList } from '../components/TopicList'
 import { GoalStrip } from '../components/Goal'
@@ -116,6 +117,9 @@ export function Home() {
         <Row icon="pen" title="Leer cursiva" desc="Palabras y notas escritas a mano" onClick={() => navigate('/play?mode=cursive')} />
         <Row icon="target" title="Mis errores" desc={weakCount ? `${weakCount} elementos con errores recientes` : 'Aún no hay errores registrados'}
           onClick={() => navigate('/play?mode=weak')} />
+        {classNotes.length > 0 && (
+          <Row icon="book" title="Resúmenes de clase" desc={`Qué se hizo en cada clase (${classNotes.length})`} onClick={() => navigate('/clases')} />
+        )}
         <Row icon="map" title="Otra lección" desc="Elige cualquier lección en la ruta" onClick={() => navigate('/path')} />
       </div>
       </Section>

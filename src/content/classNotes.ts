@@ -6,7 +6,7 @@ const publicNotes = import.meta.glob<ClassNote>('/content/class-notes/clase-*.js
 /** Class notes by date. In the private app its own copy of a note (same id) replaces the public one. */
 export const classNotes: ClassNote[] = (() => {
   const byId = new Map<string, ClassNote>()
-  const valid = (n: ClassNote) => !!(n?.id && n.date && n.lessons?.length)
+  const valid = (n: ClassNote) => !!(n?.id && n.date && Array.isArray(n.lessons))
   for (const n of Object.values(publicNotes).filter(valid)) byId.set(n.id, n)
   for (const n of privateContent.notes.filter(valid)) byId.set(n.id, n)
   return [...byId.values()].sort((a, b) => a.date.localeCompare(b.date))

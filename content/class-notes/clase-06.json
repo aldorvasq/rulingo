@@ -1,0 +1,47 @@
+{
+  "id": "clase-06",
+  "number": 6,
+  "date": "2026-09-17",
+  "lessons": [],
+  "titleEs": "Verbos en frases, acciones en el salón y en casa; el **imperativo**",
+  "brief": {
+    "lessonEs": "«Жили-были» A1, урок 6 → урок 7",
+    "materialEs": "págs. 38–39 y primeras páginas del урок 7",
+    "continuesEs": "primera clase grabada. La maestra la presenta como repaso de lo visto en el curso anterior antes de seguir con el урок 7.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "«Отдохни́те» 1 (p. 38): cada alumno dice un verbo y elige a un compañero, que hace frases con él (гото́вить, гуля́ть, рабо́тать, отдыха́ть, ненави́деть)."
+      },
+      {
+        "time": "11:00",
+        "textEs": "«Отдохни́те» 2: qué hacemos en el salón de clase y qué hacemos en casa; gana quien diga más acciones. En el pizarrón (min 18): plural de **статья́** y concordancia del adjetivo (нау́чные статьи́)."
+      },
+      {
+        "time": "29:40",
+        "textEs": "«Отдохни́те» 3: «eres el profesor», dar órdenes a la clase."
+      },
+      {
+        "time": "34:30",
+        "textEs": "Explicación del imperativo en el pizarrón (verbos regulares e irregulares)."
+      },
+      {
+        "time": "40:30",
+        "textEs": "La grabación se queda sin audio. Según la pantalla: más imperativos en el pizarrón; luego el recuadro de **спра́шивать** (p. 39), la lista de palabras y el texto «Мы изуча́ем ру́сский язы́к», y el recuadro «Как?» con el Зада́ние 1 del урок 7."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Imperativo** para «ты» y «вы»: чита́й / чита́йте; irregulares пей, ешь, скажи́, пиши́, пой, рису́й",
+        "sourceEs": "pizarrón, min 34–55; recuadro de la p. 39"
+      },
+      {
+        "textEs": "Adverbios con «**Как?**» (Как чита́ет Си́рпа? — Пра́вильно)",
+        "sourceEs": "recuadro del урок 7 (solo se ve en pantalla)"
+      }
+    ],
+    "correctionsEs": "в / на con lugares (в о́фисе), conjugar el verbo en vez de dejarlo en infinitivo, plural de los posesivos (мои́ ко́шки).",
+    "pendingEs": "No se sabe (sin audio al final).",
+    "notesEs": "La grabación empieza unos 20 minutos después del inicio de la clase y se queda sin audio en el minuto 40:30; lo posterior se reconstruyó con lo que se ve en pantalla."
+  }
+}
