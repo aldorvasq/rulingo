@@ -1,5 +1,6 @@
-import { useMemo } from 'react'
-import { todaysDaily, nextFunFact } from '../content/culture'
+import { useMemo, useState } from 'react'
+import { todaysDaily, nextFunFact, dailyHistory } from '../content/culture'
+import { normalizeEs, normalizeRu } from '../lib/text'
 import { Mixed } from './ui'
 import { Speak } from './Speak'
 
@@ -83,6 +84,72 @@ export function DailyHero() {
             </p>
           </>
         )}
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Progreso → «Palabras del día»: every word and tongue twister of the day shown so far, newest first, with the same
+ * meaning, note or tip as on Home. Words are marked in slate blue, tongue twisters in brick.
+ */
+export function DailyArchive() {
+  const items = useMemo(() => dailyHistory(), [])
+  const [q, setQ] = useState('')
+  const [kind, setKind] = useState<'all' | 'word' | 'twister'>('all')
+  const today = items[0]?.day
+  const count = (k: 'word' | 'twister') => items.filter((x) => x.daily.kind === k).length
+  const shown = items.filter(({ daily }) => {
+    if (kind !== 'all' && daily.kind !== kind) return false
+    if (!q) return true
+    return normalizeRu(daily.item.ru).includes(normalizeRu(q)) || normalizeEs(daily.item.es).includes(normalizeEs(q))
+  })
+
+  return (
+    <section className="space-y-3">
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar en ruso o español…"
+        className="w-full rounded-md border-[1.5px] border-line bg-card px-4 py-2.5 outline-none focus:border-brand" />
+      <div className="flex flex-wrap gap-1.5">
+        {([['all', 'Todo', items.length], ['word', 'Palabras', count('word')], ['twister', 'Trabalenguas', count('twister')]] as const).map(([k, label, n]) => (
+          <button key={k} className={`chip ${kind === k ? 'tile-selected' : ''}`} onClick={() => setKind(k)}>{label} {n}</button>
+        ))}
+      </div>
+      <p className="text-sm text-muted">Las palabras y trabalenguas que han salido como «del día», del más reciente al más antiguo. Los trabalenguas, léelos en voz alta tres veces, cada vez más rápido.</p>
+      <div className="card divide-y divide-line overflow-hidden">
+        {shown.map(({ day, date, daily }) => {
+          const twister = daily.kind === 'twister'
+          return (
+            <article key={daily.item.ru} className="border-l-[3px] px-4 py-3" style={{ borderLeftColor: twister ? 'var(--brick)' : 'var(--brand)' }}>
+              <div className="flex items-baseline gap-2 text-[11px] font-bold uppercase tracking-wider">
+                <span className={twister ? 'text-brick' : 'text-brand'}>{twister ? 'Trabalenguas' : 'Palabra'}</span>
+                {daily.kind === 'word' && daily.season && (
+                  <span className="truncate normal-case tracking-normal text-muted">· <span className="ru">{daily.season.ru}</span> · {daily.season.es}</span>
+                )}
+                <span className="ml-auto shrink-0 normal-case tracking-normal text-muted">
+                  {day === today ? 'Hoy' : date.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' })}
+                </span>
+              </div>
+              {daily.kind === 'word' ? (
+                <>
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className="ru text-2xl font-bold">{daily.item.ru}</span><Speak text={daily.item.ru} size="sm" />
+                  </div>
+                  <div className="font-bold text-brand">{daily.item.es}</div>
+                  <p className="mt-1 text-[15px] leading-relaxed"><Mixed text={daily.item.note} ruClass="text-[1.06em]" /></p>
+                </>
+              ) : (
+                <>
+                  <div className="mt-1 flex items-start gap-2">
+                    <p className="ru text-xl font-bold leading-snug">{daily.item.ru}</p><Speak text={daily.item.ru} size="sm" className="mt-0.5 shrink-0" />
+                  </div>
+                  <p className="mt-1 text-[15px] text-muted">{daily.item.es}</p>
+                  <p className="mt-1 text-[15px]"><span className="font-bold text-brick">Consejo:</span> <Mixed text={daily.item.tip} ruClass="text-[1.06em]" /></p>
+                </>
+              )}
+            </article>
+          )
+        })}
+        {shown.length === 0 && <p className="p-4 text-center text-sm text-muted">Sin resultados</p>}
       </div>
     </section>
   )

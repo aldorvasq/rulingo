@@ -8,9 +8,10 @@ import { normalizeEs, normalizeRu } from '../lib/text'
 import { Header, ProgressBar } from '../components/ui'
 import { ExampleLine, Speak } from '../components/Speak'
 import { SkillsCard } from '../components/Goal'
+import { DailyArchive } from '../components/Culture'
 
 export function Profile() {
-  const [tab, setTab] = useState<'badges' | 'words'>('words')
+  const [tab, setTab] = useState<'badges' | 'words' | 'daily'>('words')
   const state = useStore()
   const { stats, streak, settings, progress } = state
   const known = useMemo(() => Object.entries(progress).filter(([id, p]) => vocabById.has(id) && p.box >= 2).length, [progress])
@@ -32,7 +33,7 @@ export function Profile() {
         <StreakCalendar xpByDay={stats.xpByDay} frozen={streak.frozenDays} />
 
         <div className="flex gap-1 border-b border-line">
-          {([['words', 'Mis palabras'], ['badges', 'Insignias']] as const).map(([t, label]) => (
+          {([['words', 'Mis palabras'], ['daily', 'Palabras del día'], ['badges', 'Insignias']] as const).map(([t, label]) => (
             <button key={t} onClick={() => setTab(t)}
               className={`-mb-px border-b-2 px-3 py-2 text-sm font-bold ${tab === t ? 'border-brand text-brand' : 'border-transparent text-muted'}`}>
               {label}
@@ -55,6 +56,8 @@ export function Profile() {
               )
             })}
           </section>
+        ) : tab === 'daily' ? (
+          <DailyArchive />
         ) : (
           <WordBank coveredUpTo={settings.coveredUpTo} />
         )}

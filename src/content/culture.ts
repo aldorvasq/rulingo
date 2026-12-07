@@ -274,3 +274,36 @@ export function todaysDaily(d = new Date()): Daily {
   } catch { /* ignore */ }
   return scheduled.kind === 'twister' ? { kind: 'twister', item: pick as TongueTwister } : { ...scheduled, item: pick as DailyWord, season: pick === scheduled.item ? scheduled.season : undefined }
 }
+
+export interface PastDaily { day: number; date: Date; daily: Daily }
+
+/**
+ * Every word and tongue twister of the day so far, newest first, each listed once with the last day it was shown:
+ * the shared schedule since the current rules started (14 Oct 2026), today's item as this device shows it, and
+ * whatever else this device remembers showing (items from the first week, under the old rules, or ones swapped in
+ * because the scheduled item had been seen recently). Future items stay hidden.
+ */
+export function dailyHistory(d = new Date()): PastDaily[] {
+  const n = dayNumber(d)
+  const launch = dayNumber(new Date(2026, 9, 8))
+  const byRu = new Map<string, { day: number; daily: Daily }>()
+  const add = (day: number, daily: Daily) => {
+    const cur = byRu.get(daily.item.ru)
+    if (!cur || cur.day < day) byRu.set(daily.item.ru, { day, daily })
+  }
+  for (let m = dayNumber(new Date(2026, 9, 14)); m < n; m++) add(m, dailyItem(dateOf(m)))
+  add(n, todaysDaily(d))
+
+  let seen: Record<string, number> = {}
+  try { seen = JSON.parse(localStorage.getItem('rulingo-daily-seen') ?? '{}') ?? {} } catch { /* private mode */ }
+  for (const [ru, m] of Object.entries(seen)) {
+    if (m < launch || m > n) continue
+    const t = TWISTERS.find((x) => x.ru === ru)
+    const w = t ? undefined : WORDS.find((x) => x.ru === ru)
+    const s = t || w ? undefined : activeSeasons(dateOf(m)).find((e) => e.words.some((x) => x.ru === ru))
+    if (t) add(m, { kind: 'twister', item: t })
+    else if (w) add(m, { kind: 'word', item: w })
+    else if (s) add(m, { kind: 'word', item: s.words.find((x) => x.ru === ru)!, season: s })
+  }
+  return [...byRu.values()].sort((a, b) => b.day - a.day).map(({ day, daily }) => ({ day, date: dateOf(day), daily }))
+}
