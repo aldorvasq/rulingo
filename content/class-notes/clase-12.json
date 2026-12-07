@@ -1,0 +1,62 @@
+{
+  "id": "clase-12",
+  "number": 12,
+  "date": "2026-10-08",
+  "lessons": [
+    "3.4"
+  ],
+  "titleEs": "3.4: adjetivo o adverbio, **colores**, nacionalidades y carácter",
+  "brief": {
+    "lessonEs": "3.4 «Но́вые сосе́ди» (continuación)",
+    "materialEs": "Cuaderno, p. 61 (ej. 2А y 2Б); Libro, pp. 70–72 (ej. 5, 6А, 7А y 9А)",
+    "continuesEs": "la clase 11. Se repasa con el cuaderno la diferencia entre adjetivo (Како́й?) y adverbio (Как?), y se sigue la lección 3.4 del libro con los colores, las nacionalidades y el carácter.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Saludos y repaso: las preguntas del adjetivo (Како́й? Кака́я? Како́е? Каки́е?) y la del adverbio (Как?)."
+      },
+      {
+        "time": "3:00",
+        "textEs": "Cuaderno p. 61, ej. 2А: de adjetivo a adverbio y al revés (ску́чный → ску́чно). El acento de los adverbios no sigue una regla: hay que memorizarlo."
+      },
+      {
+        "time": "11:20",
+        "textEs": "Cuaderno p. 61, ej. 2Б: adjetivo o adverbio en diez pares de frases. Paréntesis: виси́т / лежи́т / стои́т, del curso anterior, y el clima de Rusia."
+      },
+      {
+        "time": "26:00",
+        "textEs": "Libro p. 70, ej. 5: los colores; цвет / цвета́ (color) y цветы́ (flores); си́ний y голубо́й."
+      },
+      {
+        "time": "31:00",
+        "textEs": "Preguntas en cadena: Како́й твой (не)люби́мый цвет? Како́й цвет тебе́ (не) нра́вится?"
+      },
+      {
+        "time": "42:10",
+        "textEs": "Libro p. 70, ej. 6А: Како́го цве́та…? (ко́фе, мо́ре, лимо́н, ко́ка-ко́ла, борщ, апельси́ны). Paréntesis: el limón ruso es amarillo y el mexicano, verde."
+      },
+      {
+        "time": "49:55",
+        "textEs": "Libro p. 71, ej. 7А: países, adjetivos de nacionalidad y estereotipos (Фра́нция — францу́зская мо́да…). Paréntesis: шарм, саке́ y квас."
+      },
+      {
+        "time": "1:03:00",
+        "textEs": "Libro p. 72, ej. 9А: color del coche y carácter del dueño, emparejados en común. Falso amigo: интеллиге́нтный."
+      },
+      {
+        "time": "1:17:20",
+        "textEs": "Tarea para el martes y dudas."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Како́го цве́та…?** para preguntar el color; se contesta con un adjetivo que concuerda con el sustantivo (Шокола́д кори́чневый. Доска́ бе́лая. Мо́ре си́нее)",
+        "sourceEs": "modelo del ej. 6А, p. 70; min 42"
+      }
+    ],
+    "correctionsEs": "лёгкий → легко́ (sin ё), concordancia con el género del sustantivo (тяжёлая су́мка; жизнь es femenino: дорога́я), contestar con la misma construcción que la pregunta (тебе́ нра́вится → мне нра́вится) y Герма́ния → неме́цкий.",
+    "homeworkEs": "Para el martes 13 de octubre: describirse a uno mismo en primera persona, solo con las palabras del ej. 9А (p. 72): Я серьёзный. У меня́ хоро́шая интуи́ция. Я люблю́ всё чи́стое. En masculino o femenino según quien escribe.",
+    "pendingEs": "Libro p. 70, ej. 6Б; p. 71, ej. 7Б y 8; p. 72, ej. 9Б–9Г (audio y texto «Цвет маши́ны и хара́ктер»). Siguen pendientes de la clase 11: p. 66, ej. 1Б; p. 68, ej. 2Б; p. 69, ej. 4.",
+    "notesEs": "Una sola grabación, la de la pantalla de la computadora (85 min, 19:10–20:35). Al principio solo están Tomás y Bruno; Diego entra hacia el min 5, Emilio en el 15 y Mateo en el 30."
+  }
+}
