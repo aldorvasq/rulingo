@@ -1,0 +1,22 @@
+{
+  "id": "clase-01",
+  "number": 1,
+  "date": "2026-09-01",
+  "lessons": [],
+  "inferred": true,
+  "titleEs": "Inicio del curso: repaso con «Жили-были» (estimado)",
+  "brief": {
+    "lessonEs": "«Жили-были» A1, primeros уроки (estimado)",
+    "materialEs": "«Жили-были» A1, desde el principio del libro (estimado)",
+    "continuesEs": "el curso anterior con «Точка Ру» A1. Primera clase del A1 Intermedio: el primer mes se repasa con «Жили-были» antes de volver a «Точка Ру» en la lección 3.4.",
+    "activities": [
+      {
+        "textEs": "Probablemente, presentación del curso y del plan del primer mes: repasar con «Жили-были» lo visto en el curso anterior."
+      },
+      {
+        "textEs": "Probablemente, comienzo del repaso con el урок 1 de «Жили-были»."
+      }
+    ],
+    "notesEs": "Estimación: la clase no se grabó y ninguna clase grabada habla de ella. Solo se sabe que septiembre fue el mes de repaso con «Жили-были» (lo dicen las clases 09 y 11), que el 17 de septiembre (clase 06) ya se iba por el урок 6, pp. 38–39, y que «Точка Ру» se retomó en la clase 10 con la lección 3.4."
+  }
+}
