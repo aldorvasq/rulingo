@@ -268,3 +268,6 @@ button:active .route-block .route-face { transform: translateY(4px); }
 .exam-tab::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; animation: exam-ring 2.2s ease-out infinite; pointer-events: none; }
 @keyframes exam-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brick) 55%, transparent) } 70%, 100% { box-shadow: 0 0 0 10px transparent } }
 @media (prefers-reduced-motion: reduce) { .exam-tab::after { animation: none; } }
+
+/* Class notes: every bolded word or term is something to learn, so it takes the learning colour. */
+.class-notes strong { color: var(--brand); }
