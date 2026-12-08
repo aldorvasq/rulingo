@@ -1,0 +1,30 @@
+{
+  "id": "clase-24",
+  "number": 24,
+  "date": "2026-11-19",
+  "lessons": [
+    "4.2"
+  ],
+  "inferred": true,
+  "titleEs": "Comienzo del pasado: -л, -ла, -ло, -ли (estimado)",
+  "brief": {
+    "lessonEs": "4.2 «Каку́ю ку́хню вы предпочита́ете?» (estimado)",
+    "materialEs": "Pizarrón y libro p. 85, ej. 5А (estimado)",
+    "continuesEs": "la clase 23, que empezó la 4.2 y anunció el pasado para este jueves.",
+    "activities": [
+      {
+        "textEs": "Comienzo del **pasado**, como se anunció en la clase 23 («el jueves vamos a empezar el tiempo pasado»)."
+      },
+      {
+        "textEs": "En la clase 25 (min 23:40) la maestra dice que el cuadro de la p. 85 (гуля́ть + л → гуля́л, гуля́ла, гуля́ло, гуля́ли) «ya les expliqué la semana pasada, el jueves», y que es lo mismo que tiene en el pizarrón."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Pasado**: se quita -ть del infinitivo y se pone **-л** (masc.), **-ла** (fem.), **-ло** (neutro) o **-ли** (plural), según quién hace la acción: гуля́л, гуля́ла, гуля́ло, гуля́ли",
+        "sourceEs": "según la clase 25, min 6 y 23"
+      }
+    ],
+    "notesEs": "Resumen inferido: la clase no se grabó. Se deduce del anuncio de la clase 23 y de lo que dice la maestra en la clase 25. No se sabe qué más se hizo este día."
+  }
+}

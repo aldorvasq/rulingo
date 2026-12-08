@@ -1,0 +1,78 @@
+{
+  "id": "clase-25",
+  "number": 25,
+  "date": "2026-11-24",
+  "lessons": [
+    "4.2"
+  ],
+  "titleEs": "4.2: el pasado (был, была́, бы́ло, бы́ли), la carta de Ли, «Ра́ньше у меня́ был дом» y la cocina rusa",
+  "brief": {
+    "lessonEs": "4.2 «Каку́ю ку́хню вы предпочита́ете?» (continuación)",
+    "materialEs": "Libro p. 85 (ej. 4 y 5А), p. 86 (ej. 5Б, 5В, 6 y 7А) y p. 87 (ej. 7В, texto «Что едя́т ру́сские?»)",
+    "continuesEs": "la clase 24 (no grabada), donde, según la maestra, se explicó cómo se forma el pasado. Aquí se practica, con быть en pasado y у меня́ был…",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "La grabación empieza a los 13 min de clase. Pizarrón: frases con быть en pasado; в o на."
+      },
+      {
+        "time": "6:10",
+        "textEs": "Otros verbos: -л, -ла, -ло, -ли (за́втракал; ел, е́ла, е́ли; пил, пила́, пи́ли). Para personas no hay neutro."
+      },
+      {
+        "time": "8:35",
+        "textEs": "Libro p. 85, ej. 4: la carta de Ли, «Что ты де́лал вчера́?». Lectura y cinco preguntas, una por alumno."
+      },
+      {
+        "time": "19:55",
+        "textEs": "Ej. 5А: las palabras del recuadro amarillo y быть en presente y pasado. La tabla de verbos ya se vio el jueves."
+      },
+      {
+        "time": "24:50",
+        "textEs": "Pregunta: ¿cuándo se usa быть? «Быть и́ли не быть?». ра́ньше, como hablan los abuelos; no confundir con ра́но."
+      },
+      {
+        "time": "28:05",
+        "textEs": "Ej. 5Б (p. 86): diez frases con ра́ньше / сейча́с, por turnos. La maestra corrige cómo se pronuncia ра́ньше."
+      },
+      {
+        "time": "36:15",
+        "textEs": "у меня́ был кот / была́ соба́ка / бы́ло зе́ркало / бы́ли очки́. Ej. 5В: presente → pasado, dos por alumno."
+      },
+      {
+        "time": "40:45",
+        "textEs": "Ej. 6 «Ра́ньше у меня́ был дом»: un minuto para ver al millonario que lo perdió todo y decir de memoria qué tenía."
+      },
+      {
+        "time": "45:40",
+        "textEs": "Ej. 7А «Ру́сская ку́хня»: ¿qué platillos rusos conocen? La maestra explica los del libro."
+      },
+      {
+        "time": "57:40",
+        "textEs": "Ej. 7В: «Что едя́т ру́сские?»; lo lee la maestra y después cada uno, con dudas (ка́ждый, спо́рить, то́лько, называ́ть, солёные огурцы́)."
+      },
+      {
+        "time": "1:18:50",
+        "textEs": "Cierre: el texto sigue el jueves; tarea. La próxima clase se hablará de comida mexicana (pozole)."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**быть** en pasado: **был, была́, бы́ло, бы́ли** (Вчера́ я был в кино́; Вчера́ в рестора́не бы́ло о́чень вку́сно). Con у меня́, el verbo concuerda con lo que se tenía: у меня́ был кот, была́ соба́ка, бы́ло зе́ркало, бы́ли очки́",
+        "sourceEs": "pizarrón, min 0–6; libro p. 85–86"
+      },
+      {
+        "textEs": "Palabras que piden pasado: **вчера́, позавчера́** (antier), **неде́лю / ме́сяц / год наза́д** (hace una semana, un mes, un año), **ра́ньше** (antes; de la misma raíz que ра́но, temprano)",
+        "sourceEs": "min 20–28"
+      },
+      {
+        "textEs": "**называ́ть** (llamar) es para cosas: Как называ́ется э́тот магази́н? Para personas: Как его́ зову́т?",
+        "sourceEs": "min 1:10"
+      }
+    ],
+    "correctionsEs": "в рестора́не (adentro), no на; con ра́ньше va el pasado: ра́ньше он не рабо́тал.",
+    "homeworkEs": "Para el jueves 26 de noviembre: leer el texto «Что едя́т ру́сские?» y aprender bien el vocabulario de la comida, con el instrumental (с карто́фелем, с морко́вью…). El jueves se sigue con el texto y se hablará de comida mexicana.",
+    "pendingEs": "Libro p. 87: ej. 7Г (preguntas del texto) y 8. No se pusieron los audios 7Б y 7В.",
+    "notesEs": "Grabación de la pantalla de Tomás (81 min, 19:13–20:34), sin los primeros 13 min; a Tomás no se le oye. Diego y Sofía, en el salón; Tomás, Bruno, Lucía y Emilio, por Zoom. Falta Mateo."
+  }
+}
