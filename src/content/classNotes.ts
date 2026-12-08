@@ -14,6 +14,20 @@ export const classNotes: ClassNote[] = (() => {
 
 export const notesForLesson = (lessonId: string) => classNotes.filter((n) => n.lessons.includes(lessonId))
 
+/** One-page PDFs rendered from the public copies (pseudonyms), content/class-notes/pdf/clase-NN.pdf. */
+const publicPdfs = import.meta.glob<string>('/content/class-notes/pdf/*.pdf', { eager: true, query: '?url', import: 'default' })
+
+/** A class's PDFs: the one-page summary and, in the private app, the long one. The private app's own one-page PDF
+ *  (with real names) wins over the public one. */
+export function notePdfs(n: ClassNote): { brief?: string; full?: string } {
+  const [y, m, d] = n.date.split('-')
+  const nn = String(n.number).padStart(2, '0')
+  return {
+    brief: privateContent.notePdfs[`Resumen breve Clase ${nn} ${d}-${m}-${y}.pdf`] ?? publicPdfs[`/content/class-notes/pdf/${n.id}.pdf`],
+    full: n.pdf ? privateContent.notePdfs[n.pdf] : undefined,
+  }
+}
+
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 export const noteDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)

@@ -13,6 +13,7 @@ import { Onboarding } from './screens/Onboarding'
 import { ChapterReviews, Exam } from './screens/Exam'
 import { MockExam } from './screens/MockExam'
 import { ClassNotesScreen } from './screens/ClassNotesScreen'
+import { ClassScreen } from './screens/ClassScreen'
 import { daysUntil, upcomingExam } from './content/exams'
 
 const NAV = [
@@ -113,6 +114,7 @@ export default function App() {
   else if (path === '/exam') screen = <Exam key={raw} params={params} />
   else if (path === '/exams') screen = <ChapterReviews />
   else if (path === '/clases') screen = <ClassNotesScreen />
+  else if (path.startsWith('/clases/')) screen = <ClassScreen key={path} number={Number(path.slice(8))} />
   else screen = <Home />
 
   return (

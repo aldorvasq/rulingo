@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { ClassNote, ClassNoteSection } from '../content/types'
-import { dayOfMonth, monthTitle, noteDate } from '../content/classNotes'
+import { dayOfMonth, monthTitle, noteDate, notePdfs } from '../content/classNotes'
+import { navigate } from '../lib/router'
 import { privateContent } from 'virtual:private'
 import { Icon, InlineMd, Markdown } from './ui'
 import { Speak } from './Speak'
@@ -155,9 +156,10 @@ export function ClassNoteBody({ note }: { note: ClassNote }) {
   )
 }
 
-function ClassNoteView({ note }: { note: ClassNote }) {
+/** A class's summary. Outside its own page (inside a lesson) it ends with a button that opens the class's PDF. */
+export function ClassNoteView({ note, inPage = false }: { note: ClassNote; inPage?: boolean }) {
   const [full, setFull] = useState(false)
-  const pdf = note.pdf ? privateContent.notePdfs[note.pdf] : undefined
+  const pdfs = notePdfs(note)
   const hasFull = !!(note.sections?.length || note.mistakes?.length || note.vocab?.length)
   return (
     <>
@@ -168,22 +170,35 @@ function ClassNoteView({ note }: { note: ClassNote }) {
           {full && <div className="mt-4 border-t border-line pt-2"><ClassNoteBody note={note} /></div>}
         </>
       )}
-      {pdf && (
-        <a href={pdf} target="_blank" rel="noreferrer" className="btn btn-ghost mt-3 w-full"><Icon name="down" size={18} /> PDF del resumen completo</a>
+      {!inPage && (pdfs.brief || pdfs.full) && (
+        <button className="btn btn-ghost mt-3 w-full" onClick={() => navigate(`/clases/${note.number}`)}>Abrir el PDF</button>
       )}
     </>
   )
 }
 
-/** Class notes, newest first; the newest one starts open. With byMonth (the «Clases» tab) they sit under month
- *  headings and each card shows the weekday and lesson instead of the full date. */
-export function ClassNotesList({ notes, byMonth = false }: { notes: ClassNote[]; byMonth?: boolean }) {
+/** Where the «Clases» list was scrolled when a class was opened, to come back to the same place. */
+let listScrollY = 0
+
+/** Class notes, newest first. Inside a lesson they open in place (the newest starts open). In the «Clases» tab
+ *  (asLinks) they sit under month headings, show the weekday and lesson, and each opens its own page with the PDF. */
+export function ClassNotesList({ notes, asLinks = false }: { notes: ClassNote[]; asLinks?: boolean }) {
+  const byMonth = asLinks
   const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date))
-  const [open, setOpen] = useState<string | null>(sorted[0]?.id ?? null)
+  const [open, setOpen] = useState<string | null>(asLinks ? null : (sorted[0]?.id ?? null))
   const cards = useRef(new Map<string, HTMLElement>())
+
+  useLayoutEffect(() => {
+    if (asLinks && listScrollY) requestAnimationFrame(() => window.scrollTo(0, listScrollY))
+  }, [asLinks])
 
   // Opening a class closes the one above it, which would pull the page up: bring the opened card to the top.
   const toggle = (id: string) => {
+    if (asLinks) {
+      listScrollY = window.scrollY
+      navigate(`/clases/${sorted.find((n) => n.id === id)?.number}`)
+      return
+    }
     const next = open === id ? null : id
     setOpen(next)
     if (next) requestAnimationFrame(() => cards.current.get(next)?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
@@ -204,7 +219,7 @@ export function ClassNotesList({ notes, byMonth = false }: { notes: ClassNote[];
           {g.notes.map((n) => (
             <section key={n.id} ref={(el) => { if (el) cards.current.set(n.id, el); else cards.current.delete(n.id) }}
               className={`card scroll-mt-20 overflow-hidden ${n.inferred ? 'border-dashed' : ''}`}>
-              <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => toggle(n.id)} aria-expanded={open === n.id}>
+              <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => toggle(n.id)} aria-expanded={asLinks ? undefined : open === n.id}>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold text-muted">
                     Clase {n.number} · {byMonth ? dayOfMonth(n.date) : noteDate(n.date)}

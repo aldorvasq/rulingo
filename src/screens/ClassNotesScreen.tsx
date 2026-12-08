@@ -9,8 +9,8 @@ export function ClassNotesScreen() {
     <div className="mx-auto max-w-xl pb-28">
       <Header title="Clases" />
       <div className="px-4 pt-4">
-        <p className="mb-4 text-sm text-muted">Qué se hizo en cada clase, con el minuto de la grabación donde empieza cada parte.</p>
-        {classNotes.length ? <ClassNotesList notes={classNotes} byMonth /> : <p className="text-muted">Aún no hay resúmenes de clase.</p>}
+        <p className="mb-4 text-sm text-muted">Cada clase con su resumen en PDF: qué se hizo, con el minuto de la grabación donde empieza cada parte.</p>
+        {classNotes.length ? <ClassNotesList notes={classNotes} asLinks /> : <p className="text-muted">Aún no hay resúmenes de clase.</p>}
       </div>
     </div>
   )

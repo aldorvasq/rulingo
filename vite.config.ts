@@ -74,8 +74,10 @@ export default defineConfig({
           { urlPattern: /\/audio\/.*\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'audio', expiration: { maxEntries: 4000 }, rangeRequests: true } },
           { urlPattern: /\/img\/vocab\/.*\.jpg$/, handler: 'CacheFirst', options: { cacheName: 'vocab-images', expiration: { maxEntries: 400 } } },
           { urlPattern: /\/img\/(murals|colour|food|scenes)\/.*\.(jpg|png)$/, handler: 'CacheFirst', options: { cacheName: 'mural-images', expiration: { maxEntries: 300 } } },
-          // Private app: book pages, class screenshots and PDFs (emitted as hashed assets).
+          // Class PDFs (both apps) and, in the private app, book pages and class screenshots (emitted as hashed assets).
           { urlPattern: /\/assets\/.*\.(jpg|jpeg|pdf)$/, handler: 'CacheFirst', options: { cacheName: 'private-assets', expiration: { maxEntries: 800 } } },
+          // The PDF viewer's worker (pdf.js), fetched the first time a PDF is opened.
+          { urlPattern: /\/assets\/pdf\.worker.*\.mjs$/, handler: 'CacheFirst', options: { cacheName: 'pdf-viewer', expiration: { maxEntries: 4 } } },
         ],
       },
     }),
