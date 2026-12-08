@@ -1,0 +1,33 @@
+{
+  "id": "clase-18",
+  "number": 18,
+  "date": "2026-10-29",
+  "lessons": [
+    "4.1"
+  ],
+  "inferred": true,
+  "titleEs": "Comienzo del genitivo con **без** (estimado)",
+  "brief": {
+    "lessonEs": "4.1 «Во́ду с га́зом и́ли без га́за?» (estimado)",
+    "materialEs": "Libro p. 76, ej. 5 (el genitivo) y pizarrón (estimado)",
+    "continuesEs": "la clase 16 (instrumental con с) y el examen de la clase 17. En la clase 16 la maestra dijo que este jueves sería para quien no pudiera hacer el examen el martes y para trabajar con dudas y errores.",
+    "activities": [
+      {
+        "textEs": "Probablemente, dudas y errores del examen, como estaba planeado en la clase 16."
+      },
+      {
+        "textEs": "Comienzo del **genitivo con без** (без кого́? без чего́?): en la clase 19 (min 12:31) la maestra dice que «ya lo empezamos a ver» la clase pasada, y que las terminaciones están «en el esquema que les escribí en el pizarrón»."
+      },
+      {
+        "textEs": "Probablemente, la tabla del libro p. 76, ej. 5 (без за́втрака, без рабо́ты, без пи́ва…), que en la clase 19 se repasa como algo ya visto."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Genitivo con без** (sin): masculino y neutro **-а / -я**, femenino **-ы / -и**; безо льда́, con о antes de dos consonantes",
+        "sourceEs": "según la clase 19, min 12–15"
+      }
+    ],
+    "notesEs": "Resumen inferido: la clase no se grabó. Se deduce de lo planeado en la clase 16 y de la clase 19, que repasa el genitivo como visto «la clase pasada». No se sabe si se revisó el examen."
+  }
+}
