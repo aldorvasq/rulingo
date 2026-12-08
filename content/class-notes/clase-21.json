@@ -1,0 +1,86 @@
+{
+  "id": "clase-21",
+  "number": 21,
+  "date": "2026-11-10",
+  "lessons": [
+    "4.1"
+  ],
+  "titleEs": "4.1: juego «Сне́жный ком», entrevista con **с** + instrumental y «За́втраки ми́ра»; то́же, же, да́же, та́кже",
+  "brief": {
+    "lessonEs": "4.1 «Во́ду с га́зом и́ли без га́за?» (continuación)",
+    "materialEs": "Libro p. 78 (ej. 6 y 7А) y pp. 79–80 (ej. 8Г, texto «За́втраки ми́ра»)",
+    "continuesEs": "la clase 19 (с + instrumental y без + genitivo) y la 20, con la directora (desayuno, comida y cena). Se sigue en el libro después del ej. 5 de la p. 77.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Ajustes de la cámara y de la pantalla compartida. Regresa la maestra; Mateo no vino el jueves por trabajo. Lucía vuelve tras varias semanas."
+      },
+      {
+        "time": "5:15",
+        "textEs": "Libro p. 78, ej. 6: juego «Сне́жный ком». Cada uno repite la pizza del anterior y le agrega un ingrediente en instrumental. Recordatorio: plural -ами / -ями (с оли́вками)."
+      },
+      {
+        "time": "14:50",
+        "textEs": "Ej. 7А «Интервью́»: preguntas en parejas, de palabra y por escrito (columnas я y партнёр), con ты en lugar de вы. Pregunta de Emilio: «sin nada» es без ничего́."
+      },
+      {
+        "time": "29:30",
+        "textEs": "Ej. 8: antes de leer, Mateo pregunta si el desayuno cambia según la región de Rusia. La maestra habla del frío de su región: el desayuno tiene que ser caliente y con calorías."
+      },
+      {
+        "time": "34:40",
+        "textEs": "«За́втраки ми́ра» (ej. 8Г). Francia (lee Mateo): ча́шечка, яи́чница, мю́сли (no se declina); la ё a veces va sin puntos."
+      },
+      {
+        "time": "43:35",
+        "textEs": "Japón (Emilio): во́доросли, сыро́е яйцо́; los platillos que no se traducen se explican, como el pozole."
+      },
+      {
+        "time": "48:55",
+        "textEs": "China (Lucía): сковорода́; «она́ стои́т в це́нтре стола́», repaso de стоя́ть / лежа́ть / висе́ть (ojo: сто́ит es «cuesta»)."
+      },
+      {
+        "time": "53:15",
+        "textEs": "Preguntas de Mateo y Bruno. En el pizarrón: то́же, то же са́мое, la partícula же, да́же y та́кже."
+      },
+      {
+        "time": "1:02:50",
+        "textEs": "Turquía (Bruno): оли́вки y масли́ны, обяза́тельный, поле́зный."
+      },
+      {
+        "time": "1:07:50",
+        "textEs": "Marruecos (Tomás): све́жий; меди́на, un gran база́р."
+      },
+      {
+        "time": "1:12:05",
+        "textEs": "Italia: всегда́ и везде́, краси́вая (no confundir con кра́сный, rojo), эсте́ты."
+      },
+      {
+        "time": "1:16:50",
+        "textEs": "Inglaterra (Mateo): фасо́ль, вы́ходные, овся́нка. Suecia (Emilio, 1:20:45): обяза́тельно, пото́м, Как вку́сно!"
+      },
+      {
+        "time": "1:25:25",
+        "textEs": "Tarea y cierre. Pregunta de Emilio sobre «Овся́нка, сэр!»."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**то́же** = también (Я то́же люблю́ блины́); **то же са́мое** = lo mismo; **та́кже** = то́же; **да́же** = incluso. **же** después de una palabra solo da énfasis: Но у тебя́ **же** есть де́ньги!",
+        "sourceEs": "pizarrón, min 54–1:02"
+      },
+      {
+        "textEs": "**вку́сно** es adverbio: Как вку́сно! (¡qué rico!); el adjetivo es **вку́сный, вку́сная** y concuerda con el sustantivo",
+        "sourceEs": "min 1:22"
+      },
+      {
+        "textEs": "En muchos libros la **ё** se escribe sin puntos (еще = ещё); el lector ya sabe cuál es",
+        "sourceEs": "min 39"
+      }
+    ],
+    "correctionsEs": "«Vivo solo» es я живу́ оди́н, sin instrumental; ма́сло es neutro: с ма́слом; ку́рица → с ку́рицей.",
+    "homeworkEs": "Para el jueves 12 de noviembre: un texto pequeño sobre qué desayunan los mexicanos (chilaquiles, enchiladas suizas…). Se puede generalizar tomando como base la Ciudad de México.",
+    "pendingEs": "Libro p. 78: ej. 7Б y los audios 8А–8В; p. 80: ej. 8Д–8Ж. Siguen pendientes el 2Б de la p. 75 y los ejercicios de la 3.4 que se listan en la clase 14.",
+    "notesEs": "Una sola grabación, la de Zoom de Tomás (91 min, 19:05–20:35). Sofía está en el salón; Tomás, Bruno, Mateo, Emilio y Lucía, por Zoom. Diego avisó que no puede hablar y no participa en voz. La tarea de la clase 19 no se revisa."
+  }
+}
