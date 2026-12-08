@@ -135,6 +135,8 @@ const ICONS: Record<string, string> = {
   exam: 'M9 3h6v3H9zM9 4.5H5V21h14V4.5h-4M8.5 13l2.5 2.5 4.5-5',
   bulb: 'M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
   listen: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z',
+  // A blackboard on its stand, with two lines of chalk.
+  board: 'M3 4h18v12H3zM8.5 21 10 16m5.5 5L14 16M7 8.5h7M7 11.5h4',
 }
 
 export function Icon({ name, size = 22, className = '' }: { name: keyof typeof ICONS | string; size?: number; className?: string }) {

@@ -18,6 +18,7 @@ import { daysUntil, upcomingExam } from './content/exams'
 const NAV = [
   { path: '/', icon: 'home', label: 'Inicio' },
   { path: '/path', icon: 'map', label: 'Ruta' },
+  { path: '/clases', icon: 'board', label: 'Clases' },
   { path: '/profile', icon: 'profile', label: 'Progreso' },
   { path: '/settings', icon: 'settings', label: 'Ajustes' },
 ]

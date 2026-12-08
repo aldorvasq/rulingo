@@ -19,3 +19,16 @@ export const noteDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
   return `${d} de ${MONTHS[m - 1]} de ${y}`
 }
+
+const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+/** «jueves 3» (inside a month heading). */
+export const dayOfMonth = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${WEEKDAYS[new Date(y, m - 1, d).getDay()]} ${d}`
+}
+/** «Diciembre de 2026» for a YYYY-MM key. */
+export const monthTitle = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number)
+  const name = MONTHS[m - 1]
+  return `${name[0].toUpperCase()}${name.slice(1)} de ${y}`
+}

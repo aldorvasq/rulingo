@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { ClassNote, ClassNoteSection } from '../content/types'
-import { noteDate } from '../content/classNotes'
+import { dayOfMonth, monthTitle, noteDate } from '../content/classNotes'
 import { privateContent } from 'virtual:private'
 import { Icon, InlineMd, Markdown } from './ui'
 import { Speak } from './Speak'
@@ -157,23 +157,50 @@ function ClassNoteView({ note }: { note: ClassNote }) {
   )
 }
 
-/** The lesson's class notes, newest first; the newest one starts open. */
-export function ClassNotesList({ notes }: { notes: ClassNote[] }) {
+/** Class notes, newest first; the newest one starts open. With byMonth (the «Clases» tab) they sit under month
+ *  headings and each card shows the weekday and lesson instead of the full date. */
+export function ClassNotesList({ notes, byMonth = false }: { notes: ClassNote[]; byMonth?: boolean }) {
   const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date))
   const [open, setOpen] = useState<string | null>(sorted[0]?.id ?? null)
+  const cards = useRef(new Map<string, HTMLElement>())
+
+  // Opening a class closes the one above it, which would pull the page up: bring the opened card to the top.
+  const toggle = (id: string) => {
+    const next = open === id ? null : id
+    setOpen(next)
+    if (next) requestAnimationFrame(() => cards.current.get(next)?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+  }
+
+  const groups: { key: string; notes: ClassNote[] }[] = []
+  for (const n of sorted) {
+    const key = byMonth ? n.date.slice(0, 7) : ''
+    if (groups.at(-1)?.key === key) groups.at(-1)!.notes.push(n)
+    else groups.push({ key, notes: [n] })
+  }
+
   return (
-    <div className="space-y-3">
-      {sorted.map((n) => (
-        <section key={n.id} className="card overflow-hidden">
-          <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => setOpen(open === n.id ? null : n.id)}>
-            <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold text-muted">Clase {n.number} · {noteDate(n.date)}{n.inferred ? ' · inferida' : ''}</div>
-              <div className="font-bold leading-snug"><InlineMd text={n.titleEs} /></div>
-            </div>
-            <Icon name="chevron" size={18} className={`shrink-0 text-muted transition-transform ${open === n.id ? 'rotate-90' : ''}`} />
-          </button>
-          {open === n.id && <div className="border-t border-line p-4"><ClassNoteView note={n} /></div>}
-        </section>
+    <div className={byMonth ? 'space-y-6' : 'space-y-3'}>
+      {groups.map((g) => (
+        <div key={g.key} className="space-y-3">
+          {g.key && <h2 className="text-sm font-bold uppercase tracking-wide text-muted">{monthTitle(g.key)}</h2>}
+          {g.notes.map((n) => (
+            <section key={n.id} ref={(el) => { if (el) cards.current.set(n.id, el); else cards.current.delete(n.id) }}
+              className="card scroll-mt-20 overflow-hidden">
+              <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => toggle(n.id)} aria-expanded={open === n.id}>
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-muted">
+                    Clase {n.number} · {byMonth ? dayOfMonth(n.date) : noteDate(n.date)}
+                    {byMonth && n.lessons.length > 0 && ` · ${n.lessons.length > 1 ? 'Lecciones' : 'Lección'} ${n.lessons.join(' y ')}`}
+                    {n.inferred ? ' · inferida' : ''}
+                  </div>
+                  <div className="font-bold leading-snug"><InlineMd text={n.titleEs} /></div>
+                </div>
+                <Icon name="chevron" size={18} className={`shrink-0 text-muted transition-transform ${open === n.id ? 'rotate-90' : ''}`} />
+              </button>
+              {open === n.id && <div className="border-t border-line p-4"><ClassNoteView note={n} /></div>}
+            </section>
+          ))}
+        </div>
       ))}
     </div>
   )
