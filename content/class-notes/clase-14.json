@@ -1,0 +1,79 @@
+{
+  "id": "clase-14",
+  "number": 14,
+  "date": "2026-10-15",
+  "lessons": [
+    "3.4",
+    "4.1"
+  ],
+  "titleEs": "Repaso de 3.4 y comienzo de 4.1: comida y bebida, **бежа́ть** y «За́втрак в Росси́и»",
+  "brief": {
+    "lessonEs": "3.4 «Но́вые сосе́ди» (repaso) y 4.1 «Во́ду с га́зом и́ли без га́за?» (inicio)",
+    "materialEs": "Cuaderno p. 64 (ej. 6Б, 7, 8 y preguntas); libro pp. 74–75 (ej. 1А, 1Б y 2А)",
+    "continuesEs": "la clase 13. La lección 3.4 se cierra con un repaso en el cuaderno (кото́рый, el vocabulario del texto del coche, Како́го цве́та…?, предпочита́ть, до́ма) y empieza la lección 4.1.",
+    "activities": [
+      {
+        "time": "0:45",
+        "textEs": "Cuaderno p. 64, ej. 6Б: unir cada descripción con su carácter y decirlo con кото́рый."
+      },
+      {
+        "time": "7:15",
+        "textEs": "Ej. 7: vocabulario nuevo y seis frases para completar; paréntesis sobre las «noches blancas» de San Petersburgo."
+      },
+      {
+        "time": "16:30",
+        "textEs": "Ej. 8: traducir diez frases del inglés al ruso, en cadena."
+      },
+      {
+        "time": "24:25",
+        "textEs": "Preguntas del recuadro «Отвеча́йте на вопро́сы»: cada uno le pregunta a un compañero."
+      },
+      {
+        "time": "30:40",
+        "textEs": "Cambio al libro: empieza la lección 4.1 (p. 74). La maestra presenta los temas: без + genitivo, с + instrumental, comida y bebida."
+      },
+      {
+        "time": "36:50",
+        "textEs": "Ej. 1А: unir dibujos y palabras, columna por columna (еда́, фру́кты и о́вощи)."
+      },
+      {
+        "time": "49:40",
+        "textEs": "Avisos: tarea de vocabulario, examen previo el martes 27 y repaso el jueves 29, fiesta de Halloween el 31."
+      },
+      {
+        "time": "51:25",
+        "textEs": "Ej. 1А: десе́рты y напи́тки. La maestra explica qué son el квас, el кефи́р y el морс."
+      },
+      {
+        "time": "1:05:00",
+        "textEs": "Ej. 1Б: pasar del singular al plural y al revés, oral y entre todos."
+      },
+      {
+        "time": "1:09:40",
+        "textEs": "Verbo nuevo бежа́ть (p. 75)."
+      },
+      {
+        "time": "1:10:55",
+        "textEs": "Ej. 2А: texto «За́втрак в Росси́и». La maestra lo lee, cada uno lo lee en silencio y se resuelven dudas de vocabulario."
+      },
+      {
+        "time": "1:21:10",
+        "textEs": "¿En qué se parece al desayuno de México? La maestra explica qué es la ка́ша. Cierre."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**бежа́ть** (correr) es irregular: en **я** y **они́** la ж cambia a г (бегу́, бегу́т); las demás formas llevan ж (бежи́шь, бежи́т, бежи́м, бежи́те)",
+        "sourceEs": "libro p. 75, min 1:09"
+      },
+      {
+        "textEs": "En algunos sustantivos la última vocal desaparece en plural: огуре́ц → огурцы́, пирожо́к → пирожки́",
+        "sourceEs": "ej. 1Б, min 1:05–1:09"
+      }
+    ],
+    "correctionsEs": "«En casa» es до́ма, sin в; «como» al comparar es как (смотрю́ на мир как пессими́ст); a Како́й я челове́к? se contesta con adjetivo (реалисти́чный челове́к).",
+    "homeworkEs": "Para el martes 20 de octubre (ese día no hubo clase; la siguiente fue el jueves 22): aprender el vocabulario de la p. 74 (ej. 1А) y el del texto «За́втрак в Росси́и»; al final se menciona también бежа́ть. Opcional: el ej. 1Б por escrito. Avisos: examen previo el martes 27 de octubre (una prueba entre el grupo, no va al sistema) y repaso de errores el jueves 29; fiesta de Halloween en «Колобо́к» el sábado 31.",
+    "pendingEs": "Libro p. 75: ej. 2Б y ej. 3; la explicación de без + genitivo y с + instrumental queda para la próxima clase. Siguen sin hacerse, de 3.4: p. 70, ej. 6Б; p. 71, ej. 7Б; p. 73, ej. 10, la скорогово́рка y «Что я зна́ю?»; de la clase 11: p. 66, ej. 1Б; p. 68, ej. 2Б; p. 69, ej. 4.",
+    "notesEs": "Dos grabaciones (19:08–20:33): la de pantalla, de la que son los minutos, y la de Zoom (unos 20 s antes), donde sí se oye a Tomás. Diego, en el salón; Tomás, Bruno y Mateo, por Zoom. Faltan Emilio, Lucía y Sofía."
+  }
+}
