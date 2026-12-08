@@ -1,0 +1,77 @@
+{
+  "id": "clase-20",
+  "number": 20,
+  "date": "2026-11-05",
+  "lessons": [
+    "4.1"
+  ],
+  "titleEs": "Clase con la directora: «За́втрак, обе́д и у́жин», plural de la comida y qué comen rusos y mexicanos",
+  "brief": {
+    "lessonEs": "Clase con la directora: «За́втрак, обе́д и у́жин» (mismo tema que la 4.1)",
+    "materialEs": "Hoja de trabajo en línea «За́втрак, обе́д и у́жин» (youlang.ru, nivel A1), con audio; no se usó el libro",
+    "continuesEs": "la clase 19 (comida, есть / пить, с y без). La da la directora de la escuela en lugar de la maestra, con su propio material sobre el mismo tema.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Lectura: Irina cuenta qué come en el desayuno, la comida y la cena. Cada uno lee y traduce una parte."
+      },
+      {
+        "time": "3:05",
+        "textEs": "¿En qué comida va cada platillo?"
+      },
+      {
+        "time": "5:30",
+        "textEs": "Vocabulario con dibujos (18 alimentos). Aparte: en Rusia лимона́д es cualquier refresco de fruta y колбаса́, cualquier embutido."
+      },
+      {
+        "time": "13:15",
+        "textEs": "Singular y plural: -ы / -и / -а; regla de г, к, х, ж, ш, ч, щ + и. Nube de palabras: encontrar las que están en plural."
+      },
+      {
+        "time": "20:55",
+        "textEs": "Plural con dibujos. Aparte: лимо́н también es la lima, y блины́ también son los hot cakes."
+      },
+      {
+        "time": "25:05",
+        "textEs": "Frases para completar con есть y пить."
+      },
+      {
+        "time": "31:35",
+        "textEs": "Estereotipos: qué comen y beben otros países (alemanes, franceses, japoneses, mexicanos…)."
+      },
+      {
+        "time": "39:10",
+        "textEs": "Audio: Francesco, un estudiante italiano en Moscú, cuenta qué comen los rusos; se escucha tres veces y se llena una tabla."
+      },
+      {
+        "time": "56:25",
+        "textEs": "¿Qué comen los mexicanos en el desayuno, la comida y la cena?"
+      },
+      {
+        "time": "1:04:55",
+        "textEs": "Lectura en voz alta del texto del audio."
+      },
+      {
+        "time": "1:09:20",
+        "textEs": "мне нра́вится = я люблю́: dos maneras de decir lo mismo."
+      },
+      {
+        "time": "1:10:40",
+        "textEs": "Cada uno escribe y cuenta su desayuno (Emilio), su comida (Bruno) o su cena (Diego)."
+      },
+      {
+        "time": "1:22:30",
+        "textEs": "Cierre y avisos del fin de curso."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "Después de **г, к, х, ж, ш, ч, щ** el plural lleva **-и**, nunca -ы",
+        "sourceEs": "hoja de trabajo, min 14"
+      }
+    ],
+    "homeworkEs": "No se deja tarea nueva. La directora sugiere tener lista la historia de qué comes, porque probablemente la maestra la pida la próxima clase (era la tarea de la clase 19). Aviso: el fin de curso será el 18 o el 19 de diciembre, probablemente el viernes 18, con examen, entrega de constancias y un show con Дед Моро́з y Снегу́рочка, donde cada quien puede presentar un poema o algún talento. Las fechas y el lugar están por confirmar.",
+    "pendingEs": "Libro p. 75, ej. 2Б. Siguen pendientes los ejercicios de la 3.4 que se listan en la clase 14.",
+    "notesEs": "Una sola grabación, la de Zoom de Tomás (85 min, 19:08–20:33). Participan Diego (en el salón), Bruno y Emilio (por Zoom); a Tomás no se le oye. No se menciona a Mateo ni a Sofía."
+  }
+}
