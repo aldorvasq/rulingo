@@ -1,0 +1,90 @@
+{
+  "id": "clase-16",
+  "number": 16,
+  "date": "2026-10-22",
+  "lessons": [
+    "4.1"
+  ],
+  "titleEs": "4.1: el **caso instrumental** (с + кем? чем?), adjetivos de comida y есть / пить",
+  "brief": {
+    "lessonEs": "4.1 «Во́ду с га́зом и́ли без га́за?» (segunda clase)",
+    "materialEs": "Cuaderno pp. 68–69 (ej. 1Б, 1В, 1Г, 2А y 2Б); libro pp. 75–77 (ej. 3, 4 y parte del 5А)",
+    "continuesEs": "la clase 14. Se repasa el vocabulario de comida que era la tarea y llega el instrumental que la maestra anunció en la clase 14 (с + кем? чем?).",
+    "activities": [
+      {
+        "time": "1:30",
+        "textEs": "Saludo. La maestra explica que el martes 20 no hubo clase: se descompusieron las computadoras."
+      },
+      {
+        "time": "2:15",
+        "textEs": "Tarea de vocabulario de comida. Cuaderno p. 68, ej. 1Б: plural de sustantivos de comida."
+      },
+      {
+        "time": "8:35",
+        "textEs": "Ej. 1В: el adjetivo de cada sustantivo de comida. Pregunta de Mateo: cómo se traducen al español."
+      },
+      {
+        "time": "17:00",
+        "textEs": "Pizarrón: на за́втрак / на обе́д / на у́жин."
+      },
+      {
+        "time": "20:20",
+        "textEs": "Cuaderno p. 69, ej. 1Г: adjetivo + sustantivo y una frase como el modelo, cada uno con una comida."
+      },
+      {
+        "time": "29:35",
+        "textEs": "Ej. 2А: texto para completar con есть y пить, en cadena. Entre los min 38 y 43, problemas con la cámara del salón; Emilio se conecta."
+      },
+      {
+        "time": "45:50",
+        "textEs": "Ej. 2Б: за́втракать / на за́втрак, обе́дать / на обе́д, у́жинать / на у́жин."
+      },
+      {
+        "time": "48:20",
+        "textEs": "Libro p. 76, ej. 4: el caso instrumental. Pizarrón: preguntas y terminaciones."
+      },
+      {
+        "time": "57:50",
+        "textEs": "Los instrumentales del texto del cuaderno; ejemplos del libro y cómo se pronuncia с."
+      },
+      {
+        "time": "1:06:05",
+        "textEs": "«Ру́сский коллективи́зм»: мы с па́пой."
+      },
+      {
+        "time": "1:08:55",
+        "textEs": "Conjugación de есть y пить y ej. 3 (pp. 75–76), en cadena."
+      },
+      {
+        "time": "1:18:25",
+        "textEs": "Libro p. 77, ej. 5А: solo las frases con +, oral. Со antes de dos consonantes."
+      },
+      {
+        "time": "1:25:50",
+        "textEs": "Avisos del examen del martes 27."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Caso instrumental**: responde a (с) кем? y (с) чем? Terminaciones: masculino y neutro **-ом / -ем**, femenino **-ой / -ей**, plural **-ами / -ями**",
+        "sourceEs": "pizarrón y libro p. 76, min 48–58"
+      },
+      {
+        "textEs": "**мы с** + instrumental = «yo y…»: мы с па́пой es papá y yo (dos personas), no «nosotros con papá»",
+        "sourceEs": "libro p. 76, min 1:06"
+      },
+      {
+        "textEs": "**есть** y **пить** son irregulares: ем, ешь, ест, еди́м, еди́те, едя́т; пью, пьёшь, пьёт, пьём, пьёте, пьют",
+        "sourceEs": "libro p. 76, min 1:09"
+      },
+      {
+        "textEs": "**со** en vez de с antes de dos consonantes, para poder pronunciarlo",
+        "sourceEs": "min 1:22"
+      }
+    ],
+    "correctionsEs": "пюре́ es neutro (карто́фельное пюре́); después de люби́ть va el infinitivo (лю́бите у́жинать, лю́бят есть); с se pronuncia unida a la palabra siguiente.",
+    "homeworkEs": "Martes 27 de octubre: examen intermedio, antes del final de diciembre (que da calificación y certificado). Incluye lo visto antes de la 4.1 (la unidad 3), no la 4.1, y tiene tres partes: léxico, gramática y diálogo. La maestra pide que vengan todos; quien no pueda, el jueves 29, que normalmente será para dudas y errores. Opcional: escribir en casa las frases con + del ej. 5А (p. 77).",
+    "pendingEs": "Libro p. 76, ej. 5 (genitivo con без), que la maestra deja para después para no mezclar casos; p. 77, ej. 5А (las frases con −), 5Б y 5В; libro p. 75, ej. 2Б. Siguen pendientes los ejercicios de la 3.4 que se listan en la clase 14.",
+    "notesEs": "Una sola grabación, la de la pantalla de la computadora (89 min, 19:04–20:33); la clase empieza en el min 1:30. Diego y Sofía están en el salón; Tomás, Bruno y Mateo, por Zoom; Emilio se conecta hacia el min 43."
+  }
+}
