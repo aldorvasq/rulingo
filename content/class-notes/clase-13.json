@@ -1,0 +1,70 @@
+{
+  "id": "clase-13",
+  "number": 13,
+  "date": "2026-10-13",
+  "lessons": [
+    "3.4"
+  ],
+  "titleEs": "Fin de 3.4: **comparativo**, Како́го цве́та?, нра́вится / нра́вятся y el texto del coche",
+  "brief": {
+    "lessonEs": "3.4 «Но́вые сосе́ди» (final)",
+    "materialEs": "Libro, pp. 70–73 (ej. 6А, 8А, 8Б y 9Б–9Г)",
+    "continuesEs": "la clase 12. Se revisa la tarea «Мой хара́ктер», de donde sale el comparativo, y se termina la lección 3.4: otra vez Како́го цве́та…?, нра́вится / нра́вятся (ya visto en la clase 10) y el texto «Цвет маши́ны и хара́ктер».",
+    "activities": [
+      {
+        "time": "1:00",
+        "textEs": "Tarea «Мой хара́ктер»: Mateo, Tomás y Bruno leen cómo son."
+      },
+      {
+        "time": "7:00",
+        "textEs": "Pizarrón: el comparativo (у́мный → умне́е, чем…; ме́нее + adjetivo), a partir de una frase de la tarea de Bruno."
+      },
+      {
+        "time": "17:30",
+        "textEs": "Siguen las descripciones de Diego y Emilio; paréntesis sobre los adjetivos declinados con я люблю́ (tema de más adelante)."
+      },
+      {
+        "time": "21:00",
+        "textEs": "Libro p. 70, ej. 6А otra vez: Како́го цве́та…? con la respuesta «…жёлтого цве́та», en genitivo. Pizarrón: жёлтого / си́него (pregunta de Tomás)."
+      },
+      {
+        "time": "39:35",
+        "textEs": "El modelo del libro (Шокола́д кори́чневый. Доска́ бе́лая). Se deja el 6Б para terminar hoy la lección."
+      },
+      {
+        "time": "40:40",
+        "textEs": "Libro p. 71, ej. 8А: я люблю́ y мне нра́вится; мне ≠ меня́. Pizarrón: нра́вится (una cosa) / нра́вятся (varias)."
+      },
+      {
+        "time": "49:50",
+        "textEs": "Ej. 8А y 8Б en cadena, con respuestas reales: вино́, англи́йские коме́дии, музе́и."
+      },
+      {
+        "time": "54:40",
+        "textEs": "Pp. 72–73, ej. 9Б y 9В: la maestra lee «Цвет маши́ны и хара́ктер» en lugar del audio; después, lectura en silencio y dudas de vocabulario (предпочита́ть, стра́стный, в коллекти́ве, скоре́е, тогда́)."
+      },
+      {
+        "time": "1:18:40",
+        "textEs": "Ej. 9Г: Вы согла́сны с те́кстом? Cada uno da su opinión."
+      },
+      {
+        "time": "1:26:30",
+        "textEs": "Tarea y avisos: examen el martes 27 de octubre y fiesta de Halloween el 31."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Comparativo**: se quita la terminación y se pone **-ее** (у́мный → умне́е, холо́дный → холодне́е). Es igual para los tres géneros y el plural, y «que» es **чем**. «Menos… que» es **ме́нее** + adjetivo sin cambios + чем",
+        "sourceEs": "pizarrón, min 7–17"
+      },
+      {
+        "textEs": "**Како́го цве́та…?** también se contesta con el adjetivo en la forma de la pregunta, la del genitivo (у меня́ нет жёлтого лимо́на): Лимо́н **жёлтого** цве́та; **-его** si la raíz es blanda (си́ний → си́него)",
+        "sourceEs": "pizarrón, min 21–37"
+      }
+    ],
+    "correctionsEs": "Con чем el adjetivo va en comparativo (я умне́е, чем ра́ньше), la respuesta a Како́го цве́та? lleva -ого (лимо́н жёлтого цве́та), вино́ es neutro (францу́зское вино́) y después de люблю́ las personas van declinadas (скро́мных, весёлых люде́й).",
+    "homeworkEs": "Para el jueves 15 de octubre: repasar y leer otra vez el texto «Цвет маши́ны и хара́ктер» (pp. 72–73). Aviso: el martes 27 de octubre es el examen previo (quien falte lo hace el jueves 29); esa última semana de octubre no hay tema nuevo, solo examen y trabajo con los errores. El sábado 31 hay fiesta de Halloween en el restaurante ruso «Колобо́к»; la invitación llega por el chat de la escuela.",
+    "pendingEs": "Libro p. 70, ej. 6Б (se dejó); p. 71, ej. 7Б; p. 73, ej. 10 (colores en expresiones), la скорогово́рка y «Что я зна́ю?». Siguen pendientes de la clase 11: p. 66, ej. 1Б; p. 68, ej. 2Б; p. 69, ej. 4.",
+    "notesEs": "Una sola grabación, la de la pantalla de la computadora (89 min, 19:06–20:35). Diego y Sofía están en el salón; Tomás, Bruno, Mateo y Emilio, por Zoom. La voz de Tomás casi no queda en la grabación (su tarea en el min 4 y su pregunta del min 33)."
+  }
+}
