@@ -23,6 +23,8 @@ const word = (n) => new RegExp(`(?<![\\p{L}\\u0301])${esc(n)}(?![\\p{L}\\u0301])
 const stem = (n) => plain(n).slice(0, Math.max(4, plain(n).length - 2)).toLowerCase()
 
 const rename = (s) => order.reduce((acc, n) => acc.replace(word(n), names[n]), s)
+// Ordinary Spanish words that contain a name's stem («nadie» has «nadi» from Nadia): left out of the leak check.
+const NOT_NAMES = /(?<!\p{L})(nadie)(?!\p{L})/gu
 
 function walk(v) {
   if (typeof v === 'string') return rename(v)
@@ -39,7 +41,7 @@ for (const f of readdirSync(dir).filter((f) => /^clase-\d+\.json$/.test(f))) {
   const { id: _id, number, date, lessons, inferred, titleEs, brief } = full
   if (!brief) throw new Error(`${id}: no short summary (brief) yet`)
   const pub = walk({ id: full.id, number, date, lessons, ...(inferred ? { inferred } : {}), titleEs, brief })
-  const text = plain(JSON.stringify(pub)).toLowerCase()
+  const text = plain(JSON.stringify(pub)).toLowerCase().replace(NOT_NAMES, '')
   const leaked = [...new Set(order.map(stem))].filter((st) => text.includes(st))
   if (leaked.length) throw new Error(`${id}: real names left after renaming: ${leaked.join(', ')}`)
   writeFileSync(join(OUT, f), JSON.stringify(pub, null, 2) + '\n')
