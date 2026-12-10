@@ -1,0 +1,79 @@
+{
+  "id": "clase-29",
+  "number": 29,
+  "date": "2026-12-08",
+  "lessons": [
+    "4.1",
+    "4.2"
+  ],
+  "titleEs": "Repaso para el examen final: comidas, **с** y **без**, y el **pasado**",
+  "brief": {
+    "lessonEs": "Repaso de la 4.1 y la 4.2 para el examen final",
+    "materialEs": "Libro p. 75 (ej. 3), p. 76 (ej. 4), p. 77 (ej. 5А–5В), p. 78 (ej. 7А), p. 85 (ej. 5А) y p. 86 (ej. 5В)",
+    "continuesEs": "la clase 28 (3 de diciembre), que terminó con el vocabulario de la 4.3. Hoy no se avanza: es el primer repaso para el examen. Todo ya se había visto: el ej. 3 y el instrumental en la clase 16, el 5А–5В en la 19, la entrevista 7А en la 21 y el pasado en la 25.",
+    "activities": [
+      {
+        "time": "0:00",
+        "textEs": "Avisos: el **examen final** es el martes 15 de diciembre y entra de la 4.1 a la 4.3; hoy y el jueves, repaso. Dudas de los alumnos."
+      },
+      {
+        "time": "2:10",
+        "textEs": "Libro p. 75, ej. 3: partes del día (у́тро → у́тром…) y comidas (за́втрак, обе́д, у́жин y sus verbos), con preguntas personales: «Когда́ ты за́втракаешь?»."
+      },
+      {
+        "time": "12:30",
+        "textEs": "Conversación: qué beben en la mañana. La maestra pide hablar más allá del libro (сок, сму́зи…)."
+      },
+      {
+        "time": "18:10",
+        "textEs": "En pasado: «Ты сего́дня обе́дал? Что вы е́ли на обе́д?»; кита́йская еда́ / ку́хня; «Бы́ло вку́сно»."
+      },
+      {
+        "time": "21:30",
+        "textEs": "Llega Emilio y se repiten los avisos. Bruno y Emilio cuentan dónde comieron: **колле́га** (min 24), в доро́ге, в по́ле."
+      },
+      {
+        "time": "31:00",
+        "textEs": "Libro p. 76, ej. 4: la tabla del instrumental y el «colectivismo ruso» (мы с па́пой, вы с му́жем, мы с ва́ми), con dudas de Bruno y Emilio."
+      },
+      {
+        "time": "39:30",
+        "textEs": "Libro p. 77, ej. 5А: las 18 frases con **с** y **без**, oral."
+      },
+      {
+        "time": "47:00",
+        "textEs": "Ej. 5Б (с o без) y, desde el min 49:40, ej. 5В (terminaciones), oral. Сиде́ть на дие́те."
+      },
+      {
+        "time": "53:15",
+        "textEs": "Libro p. 78, ej. 7А: la entrevista «С кем ты живёшь?» entre los tres. Pronunciación de с па́пой, с ма́мой; **ни с кем / ни с чем** (min 56); repaso de **есть** (1:02:45)."
+      },
+      {
+        "time": "1:08:20",
+        "textEs": "Lección 4.2, libro p. 85, ej. 5А: palabras que piden pasado (вчера́, позавчера́, … наза́д, ра́ньше) y la tabla de verbos en pasado."
+      },
+      {
+        "time": "1:13:20",
+        "textEs": "Libro p. 86, ej. 5В de forma oral: «У тебя́ есть…?», con respuestas en pasado (бы́ло вино́) o con нет (нет вре́мени, нет биле́тов)."
+      },
+      {
+        "time": "1:17:40",
+        "textEs": "Cierre y avisos. Al final, Tomás pregunta por **по-ра́зному** (1:19:10)."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Ни с кем / ни с чем** (con nadie / con nada): ни + preposición + pronombre, en tres palabras",
+        "sourceEs": "explicación oral durante el ej. 7А, min 56"
+      },
+      {
+        "textEs": "**Колле́га**: termina en -а y sirve para hombre y mujer; se declina como femenino (с колле́гой, с колле́гами) y el género se ve en el posesivo (мою́ / моего́ колле́гу)",
+        "sourceEs": "explicación oral, min 24–27"
+      }
+    ],
+    "correctionsEs": "со смета́ной (со antes de dos consonantes); с колле́гами; у меня́ бы́ло вино́ (neutro); después de нет, genitivo (нет биле́тов, нет вопро́сов); ешь (de есть), no идёшь; с па́пой, с ма́мой se pronuncia [па́пай, ма́май].",
+    "homeworkEs": "No se deja tarea: repasar de la 4.1 a la 4.3 para el **examen final del martes 15 de diciembre**. El jueves 10 hay otra clase de repaso, con la directora. Los certificados se entregan en Колобо́к o, si no pueden ir, en PDF.",
+    "pendingEs": "Cuaderno p. 84, ej. 5–7 (de la clase 28): ya no se retoman, porque hasta el examen solo hay repaso.",
+    "notesEs": "Grabación de la pantalla de Tomás (84 min, 19:12–20:36). La maestra, sola en el salón; por Zoom, Tomás, Bruno y Emilio (desde el min 21). Faltan Diego, Sofía, Lucía y Mateo."
+  }
+}
