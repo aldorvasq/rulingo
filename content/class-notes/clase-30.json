@@ -1,0 +1,71 @@
+{
+  "id": "clase-30",
+  "number": 30,
+  "date": "2026-12-10",
+  "lessons": [],
+  "titleEs": "Clase con la directora: **Дед Моро́з** y **Снегу́рочка**; de compras en una tienda («Паке́т ну́жен?»)",
+  "brief": {
+    "lessonEs": "Clase con la directora: material de la escuela (youlang.ru, A1, «Паке́т ну́жен?»)",
+    "materialEs": "youlang.ru: «Паке́т ну́жен?», ej. 1–6; cuestionario de práctica en wayground.com",
+    "continuesEs": "la clase 29 (8 de diciembre), primer día de repaso para el examen final. Hoy no se sigue con el libro: la directora da un tema nuevo, cómo comprar en una tienda, y un cuestionario de práctica.",
+    "activities": [
+      {
+        "time": "0:10",
+        "textEs": "**Дед Моро́з** y **Снегу́рочка**: las dos fiestas más importantes en Rusia (9 de mayo y 31 de diciembre, Но́вый год) y un video (2:00). La Navidad ortodoxa es el 7 de enero, el día que se retoma el curso."
+      },
+      {
+        "time": "5:30",
+        "textEs": "Tema del día: cómo comprar en una tienda («Паке́т ну́жен?»). Ej. 1: ка́рта, паке́т, ски́дка, чек, ка́сса, сда́ча, кошелёк, нали́чные."
+      },
+      {
+        "time": "8:20",
+        "textEs": "Ej. 2: **рубль / рубля́ / рубле́й** según el número, como год / го́да / лет; Bruno lee los números."
+      },
+      {
+        "time": "11:35",
+        "textEs": "**сто́ит** (cuesta) frente a стои́т (está parado). Ej. 3: decir los precios por turnos."
+      },
+      {
+        "time": "14:55",
+        "textEs": "En cadena entre Diego y Bruno: «Ско́лько сто́ит…?» con precios de México."
+      },
+      {
+        "time": "19:30",
+        "textEs": "Ej. 4: frases de la tienda, ¿las dice el vendedor o el comprador? (Где у вас лежи́т хлеб? Паке́т ну́жен?…)"
+      },
+      {
+        "time": "26:00",
+        "textEs": "Ej. 5: tres diálogos leídos por papeles y traducidos; **изуча́ть / учи́ть / учи́ться** (28:40); шестьсо́т y коне́чно, pronunciación."
+      },
+      {
+        "time": "34:55",
+        "textEs": "Ej. 6: escuchar los tres diálogos y completar lo que falta."
+      },
+      {
+        "time": "45:45",
+        "textEs": "Repaso de las frases del vendedor y del comprador."
+      },
+      {
+        "time": "47:20",
+        "textEs": "Cuestionario de práctica en wayground.com (33 preguntas, hasta la 3.4, con lectura y cursiva), hasta el final."
+      }
+    ],
+    "conceptsEs": [
+      {
+        "textEs": "**Рубль / рубля́ / рубле́й** con números: 1, 21, 31… рубль; 2–4 рубля́; 5–20 рубле́й (como год / го́да / лет)",
+        "sourceEs": "ej. 2, min 8–11"
+      },
+      {
+        "textEs": "**Сто́ит** (cuesta) frente a **стои́т** (está parado): cambia el acento",
+        "sourceEs": "explicación oral, min 11:40"
+      },
+      {
+        "textEs": "**Изуча́ть** (una materia), **учи́ть** (un tema concreto) y **учи́ться** (en un lugar: я учу́сь в университе́те)",
+        "sourceEs": "explicación oral, min 28:40"
+      }
+    ],
+    "correctionsEs": "три рубля́ (2–4), четы́рнадцать рубле́й (5–20), со́рок оди́н рубль; коне́чно se pronuncia [кане́шна]; шестьсо́т, [шыссо́т].",
+    "homeworkEs": "No se dejó tarea. Próxima clase: martes 15 de diciembre, examen final (lecciones 4.1–4.3), con la maestra.",
+    "notesEs": "Grabación de Zoom de la escuela (60 min, 19:11–20:11). Diego, en el salón con la directora; Bruno, por Zoom. Faltan Tomás, Emilio, Sofía, Lucía y Mateo. La grabación de otro grupo de la misma tarde (17:19) está aparte, en la carpeta «Otro grupo 10:12:2026»."
+  }
+}
