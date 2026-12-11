@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { colorFor } from '../content'
 import { chapters } from '../content'
-import { EXAMS, chapterTopics, daysUntil, examDateEs, upcomingExam, upcomingExamFor } from '../content/exams'
+import { EXAMS, chapterTopics, daysUntil, examDateEs, examScope, upcomingExam, upcomingExamFor } from '../content/exams'
 import { useStore } from '../state/store'
 import { lessonMastery } from '../state/mastery'
 import { navigate } from '../lib/router'
@@ -20,7 +20,7 @@ export function Exam({ params }: { params: URLSearchParams }) {
   const progress = useStore((s) => s.progress)
   const mocks = useStore((s) => s.mocks)
   const chapterNo = Number(params.get('chapter')) || (upcomingExam() ?? EXAMS[EXAMS.length - 1])?.chapter
-  const ch = chapters.find((c) => c.chapter === chapterNo)
+  const ch = examScope(chapterNo)
   const exam = ch ? upcomingExamFor(ch.chapter) : null
   const topics = useMemo(() => (ch ? chapterTopics(ch.chapter) : []), [ch])
   if (!ch) return <Header title="Capítulo no encontrado" back={() => navigate('/exams')} />
@@ -151,7 +151,8 @@ export function ChapterReviews() {
   const mocks = useStore((s) => s.mocks)
   const coveredUpTo = useStore((s) => s.settings.coveredUpTo)
   const upTo = Number(coveredUpTo.split('.')[0])
-  const list = chapters.filter((c) => c.chapter <= upTo).reverse()
+  // Each chapter as its exam sees it (a coming exam that stops early shows only its lessons).
+  const list = chapters.filter((c) => c.chapter <= upTo).reverse().map((c) => examScope(c.chapter) ?? c)
   return (
     <div className="mx-auto max-w-xl pb-28">
       <Header title="Repaso por capítulo" back={() => navigate('/')} />

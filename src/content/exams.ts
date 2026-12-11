@@ -2,16 +2,20 @@
 // gathers the chapter's practice, a readiness check and a mock exam. Edit only EXAMS.
 import { chapters, grammarById, type LoadedChapter } from '.'
 import { dayKey, daysBetween } from '../lib/date'
+import { compareLessonIds } from './release'
 
 export interface Exam {
   /** YYYY-MM-DD (class day). */
   date: string
   chapter: number
   title: string
+  /** Last lesson the exam covers, when it stops before the end of the chapter. */
+  upTo?: string
 }
 
 export const EXAMS: Exam[] = [
   { date: '2026-10-27', chapter: 3, title: 'Examen del capítulo 3' },
+  { date: '2026-12-15', chapter: 4, upTo: '4.3', title: 'Examen final' },
 ]
 
 /** The next exam that hasn't happened yet (today counts), or null. */
@@ -23,9 +27,17 @@ export const daysUntil = (e: Exam, today = dayKey()) => daysBetween(today, e.dat
 
 export const examChapter = (e: Exam): LoadedChapter | undefined => chapters.find((c) => c.chapter === e.chapter)
 
+/** The chapter as its exam sees it: while an exam that stops early (upTo) is coming up, only the lessons it
+ *  covers; otherwise the whole chapter. Used by the exam screen, its mock exams and the chapter review. */
+export function examScope(chapter: number, today = dayKey()): LoadedChapter | undefined {
+  const ch = chapters.find((c) => c.chapter === chapter)
+  const upTo = upcomingExamFor(chapter, today)?.upTo
+  return ch && upTo ? { ...ch, lessons: ch.lessons.filter((l) => compareLessonIds(l.id, upTo) <= 0) } : ch
+}
+
 /** The chapter's grammar points in book order: what an exam on it covers. */
 export function chapterTopics(chapter: number) {
-  const ch = chapters.find((c) => c.chapter === chapter)
+  const ch = examScope(chapter)
   return (ch?.lessons ?? []).flatMap((l) => (l.grammar ?? []).map((g) => grammarById.get(g.id)!).filter(Boolean))
 }
 

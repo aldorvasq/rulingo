@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { activeReminders, CLASS_TZ, classesIcs, pendingHomework, upcomingClasses } from '../content/schedule'
+import { activeReminders, CLASS_TZ, classesIcs, courseOver, LAST_CLASS, pendingHomework, upcomingClasses } from '../content/schedule'
 import { Icon, Mixed, readOpen, saveOpen } from './ui'
 import { upcomingEvents } from '../content/seasons'
 
@@ -59,6 +59,9 @@ export function ScheduleCard() {
   const homework = pendingHomework(now)
   const reminders = activeReminders(now)
   const live = next && next.start.getTime() <= now.getTime()
+  const over = !next && courseOver(now)
+  const [ly, lm, ld] = LAST_CLASS.split('-').map(Number)
+  const lastDay = new Date(ly, lm - 1, ld).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
     <section className="rise mt-4 overflow-hidden rounded-xl border-2 border-brick/70 bg-card shadow-sm" style={{ animationDelay: '120ms' }}>
@@ -77,7 +80,7 @@ export function ScheduleCard() {
 
       {!open && next && (
         <button onClick={toggle} className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm">
-          <span><span className="text-muted">Próxima clase:</span> <b>{dayLabel(next.start, now)}, {fmtTime(next.start)}</b></span>
+          <span><span className="text-muted">Próxima clase:</span> <b>{dayLabel(next.start, now)}, {fmtTime(next.start)}</b>{next.special && <b className="text-brick"> · {next.title.split(' · ')[0]}</b>}</span>
           <span className="shrink-0 font-bold text-brick">{countdown(next.start, now)}{homework.length ? ` · ${homework.length} tarea${homework.length > 1 ? 's' : ''}` : ''}</span>
         </button>
       )}
@@ -99,9 +102,14 @@ export function ScheduleCard() {
               {live && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-white" />}
               {countdown(next.start, now)}
             </span>
+            {next.special && <div className="mt-1 text-sm font-bold text-brick">{next.title}</div>}
             {!sameZone && <div className="mt-1 text-xs text-muted">{mxTime(next.start)} en Ciudad de México</div>}
           </div>
         </div>
+      )}
+
+      {over && (
+        <p className="px-4 pt-4 text-[15px]">El curso terminó el <b>{lastDay}</b>. Ya no hay clases programadas; puedes seguir repasando todas las lecciones.</p>
       )}
 
       {classes.length > 1 && (
@@ -109,6 +117,7 @@ export function ScheduleCard() {
           {classes.slice(1).map((c) => (
             <div key={c.start.toISOString()} className="flex-1 rounded-md bg-soft px-3 py-1.5 text-sm">
               <span className="font-bold">{dayLabel(c.start, now)}</span> · {fmtTime(c.start)}
+              {c.special && <div className="text-xs font-bold text-brick">{c.title}</div>}
             </div>
           ))}
         </div>
@@ -166,9 +175,9 @@ export function ScheduleCard() {
         </div>
       )}
 
-      <button onClick={addToCalendar} className="flex w-full items-center justify-center gap-2 border-t border-line py-2.5 text-sm font-bold text-brand hover:bg-soft">
+      {classes.length > 0 && <button onClick={addToCalendar} className="flex w-full items-center justify-center gap-2 border-t border-line py-2.5 text-sm font-bold text-brand hover:bg-soft">
         <Icon name="plus" size={16} /> Agregar las clases a mi calendario
-      </button>
+      </button>}
       </>}
     </section>
   )

@@ -1,9 +1,10 @@
-import { chapters, grammarById, lessonsUpTo, lessonById } from '../content'
+import { grammarById, lessonsUpTo, lessonById } from '../content'
 import { shuffle } from '../lib/text'
 import { candidatesFor } from './generate'
 import type { ItemState } from './srs'
 import { lessonTopics, topicMatches } from './topics'
 import { hasListening } from '../lib/audio'
+import { examScope } from '../content/exams'
 import type { Candidate, RunExercise, Skill } from './types'
 
 export type SessionMode =
@@ -231,8 +232,8 @@ export function buildSession(mode: SessionMode, ctx: SessionContext): RunExercis
     p.limits = { kind: {}, skill: {}, other: n }
     chosen = spreadOut(p, pool(covered).filter((c) => c.skill === mode.skill && !c.sneak), n, { weak: 5, due: 3, fresh: 0.5 })
   } else if (mode.mode === 'exam') {
-    // Exam prep: the whole chapter, every lesson and grammar point in turn, shaky items first.
-    const ids = chapters.find((c) => c.chapter === mode.chapter)?.lessons.map((l) => l.id) ?? []
+    // Exam prep: the whole chapter (or the lessons its coming exam covers), every grammar point in turn, shaky items first.
+    const ids = examScope(mode.chapter)?.lessons.map((l) => l.id) ?? []
     chosen = spreadOut(p, pool(ids).filter((c) => !c.sneak && c.skill !== 'cursive'), n, { weak: 5, due: 3, fresh: 1 })
   } else if (mode.mode === 'weak') {
     const weak = pool(covered).filter((c) => !c.sneak && c.items.some((i) => {
@@ -289,7 +290,7 @@ export interface MockSection { id: string; title: string; exercises: RunExercise
  * Not adaptive: questions are drawn evenly, so the score says how ready the learner is for the whole chapter.
  */
 export function buildMockExam(scope: { chapter: number; lesson?: string }, ctx: SessionContext): MockSection[] {
-  const chapterData = chapters.find((c) => c.chapter === scope.chapter)
+  const chapterData = examScope(scope.chapter)
   if (!chapterData) return []
   // A single lesson gets a shorter mock (about 24 questions) built the same way.
   const ch = scope.lesson ? { ...chapterData, lessons: chapterData.lessons.filter((l) => l.id === scope.lesson) } : chapterData
